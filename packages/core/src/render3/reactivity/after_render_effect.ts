@@ -81,7 +81,7 @@ export interface AfterRenderPhaseEffectNode extends SignalNode<unknown> {
   userFn: AfterRenderPhaseEffectHook;
   /** Signal function that retrieves the value of this node, used as the value for the next phase */
   signal: Signal<unknown>;
-  /** Registered cleanup functions, or `null` if none have ever been registered */
+  /** Registered cleanup functions that haven't run yet, or `null` if there are none */
   cleanup: Set<() => void> | null;
   /** Pre-bound helper function passed to the user's callback which writes to `this.cleanup` */
   registerCleanupFn: EffectCleanupRegisterFn;
@@ -132,15 +132,7 @@ const AFTER_RENDER_PHASE_EFFECT_NODE: Omit<
       return this.signal;
     }
 
-    // Run any needed cleanup functions.
-    try {
-      for (const cleanupFn of this.cleanup ?? EMPTY_CLEANUP_SET) {
-        cleanupFn();
-      }
-    } finally {
-      // Even if a cleanup function errors, ensure it's cleared.
-      this.cleanup?.clear();
-    }
+    runCleanupFns(this);
 
     // Prepare to call the user's effect callback. If there was a previous phase, then it gave us
     // its value as a `Signal`, otherwise `previousValue` will be `undefined`.
@@ -167,6 +159,16 @@ const AFTER_RENDER_PHASE_EFFECT_NODE: Omit<
     return this.signal;
   },
 }))();
+
+/** Runs the cleanup functions registered on the given node, each of them at most once. */
+function runCleanupFns(node: AfterRenderPhaseEffectNode): void {
+  const cleanup = node.cleanup;
+  // Detach them first, because a cleanup function can destroy the effect and end up here again.
+  node.cleanup = null;
+  for (const cleanupFn of cleanup ?? EMPTY_CLEANUP_SET) {
+    cleanupFn();
+  }
+}
 
 /**
  * An `AfterRenderSequence` that manages an `afterRenderEffect`'s phase effects.
@@ -265,9 +267,7 @@ export class AfterRenderEffectSequence extends AfterRenderSequence {
     for (const node of this.nodes) {
       if (node) {
         try {
-          for (const fn of node.cleanup ?? EMPTY_CLEANUP_SET) {
-            fn();
-          }
+          runCleanupFns(node);
         } finally {
           consumerDestroy(node);
         }

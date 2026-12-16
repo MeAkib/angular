@@ -964,6 +964,7 @@
       "resolveProvider",
       "retrieveHydrationInfo",
       "reusedNodes",
+      "runCleanupFns",
       "runEffect",
       "runEffectsInView",
       "runInInjectionContext",

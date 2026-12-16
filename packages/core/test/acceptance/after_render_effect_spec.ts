@@ -263,6 +263,86 @@ describe('afterRenderEffect', () => {
     ]);
   });
 
+  it('should run cleanup functions once when destroyed multiple times', () => {
+    const log: string[] = [];
+    const appRef = TestBed.inject(ApplicationRef);
+
+    const ref = afterRenderEffect((onCleanup) => onCleanup(() => log.push('cleanup')), {
+      injector: appRef.injector,
+    });
+
+    appRef.tick();
+    ref.destroy();
+    ref.destroy();
+    expect(log).toEqual(['cleanup']);
+  });
+
+  it('should run cleanup functions once when destroyed from its own callback', () => {
+    const log: string[] = [];
+    const appRef = TestBed.inject(ApplicationRef);
+
+    const ref = afterRenderEffect(
+      (onCleanup) => {
+        onCleanup(() => log.push('registered before destroy'));
+        ref.destroy();
+        onCleanup(() => log.push('registered after destroy'));
+      },
+      {injector: appRef.injector},
+    );
+
+    appRef.tick();
+    expect(log).toEqual(['registered before destroy', 'registered after destroy']);
+  });
+
+  it('should run cleanup functions once when its component is destroyed by another hook', () => {
+    const log: string[] = [];
+    const appRef = TestBed.inject(ApplicationRef);
+    const shouldDestroy = signal(false);
+
+    @Component({template: ''})
+    class Child {
+      constructor() {
+        afterRenderEffect((onCleanup) => onCleanup(() => log.push('cleanup')));
+      }
+    }
+
+    const fixture = TestBed.createComponent(Child);
+    afterRenderEffect(
+      () => {
+        if (shouldDestroy()) {
+          fixture.destroy();
+        }
+      },
+      {injector: appRef.injector},
+    );
+
+    appRef.tick();
+    expect(log).toEqual([]);
+
+    shouldDestroy.set(true);
+    appRef.tick();
+    expect(log).toEqual(['cleanup']);
+  });
+
+  it('should run cleanup functions once when one of them destroys the effect', () => {
+    const log: string[] = [];
+    const appRef = TestBed.inject(ApplicationRef);
+
+    const ref = afterRenderEffect(
+      (onCleanup) => {
+        onCleanup(() => {
+          log.push('cleanup');
+          ref.destroy();
+        });
+      },
+      {injector: appRef.injector},
+    );
+
+    appRef.tick();
+    ref.destroy();
+    expect(log).toEqual(['cleanup']);
+  });
+
   it('should schedule CD when dirty', async () => {
     TestBed.configureTestingModule({
       providers: [provideZonelessChangeDetection(), {provide: PLATFORM_ID, useValue: 'browser'}],
