@@ -60,6 +60,16 @@ const declarationTestCases: TestCase[] = [
     before: `@ViewChild('sidenav') public sidenav: HTMLElement;`,
     after: `public readonly sidenav = viewChild<HTMLElement>('sidenav');`,
   },
+  {
+    id: 'viewChild retain override modifier',
+    before: `@ViewChild('sidenav') override sidenav: HTMLElement;`,
+    after: `override readonly sidenav = viewChild<HTMLElement>('sidenav');`,
+  },
+  {
+    id: 'viewChild retain accessibility and override modifiers',
+    before: `@ViewChild('sidenav') protected override sidenav: HTMLElement;`,
+    after: `protected override readonly sidenav = viewChild<HTMLElement>('sidenav');`,
+  },
   // Content Child
   {
     id: 'contentChild with string locator and nullable',
