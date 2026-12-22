@@ -13,7 +13,7 @@ import {AbsoluteFsPath, PathManipulation} from '../../file_system';
 import {RawSourceMap, SourceMapInfo} from './raw_source_map';
 import {compareSegments, offsetSegment, SegmentMarker} from './segment_marker';
 
-export function removeSourceMapComments(contents: string): string {
+function removeSourceMapComments(contents: string): string {
   return mapHelpers
     .removeMapFileComments(mapHelpers.removeComments(contents))
     .replace(/\n\n$/, '\n');
@@ -298,7 +298,7 @@ export interface Mapping {
 /**
  * Merge two mappings that go from A to B and B to C, to result in a mapping that goes from A to C.
  */
-export function mergeMappings(generatedSource: SourceFile, ab: Mapping, bc: Mapping): Mapping {
+function mergeMappings(generatedSource: SourceFile, ab: Mapping, bc: Mapping): Mapping {
   const name = bc.name || ab.name;
 
   // We need to modify the segment-markers of the new mapping to take into account the shifts that

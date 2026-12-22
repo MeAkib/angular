@@ -389,7 +389,7 @@ export function markRNodeAsHavingHydrationMismatch(
   }
 }
 
-export function isRNodeClaimedForHydration(node: RNode): boolean {
+function isRNodeClaimedForHydration(node: RNode): boolean {
   return readHydrationInfo(node)?.status === HydrationStatus.Hydrated;
 }
 

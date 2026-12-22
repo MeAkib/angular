@@ -101,16 +101,9 @@ export interface BlockCompletionKeyword {
   readonly withParens: boolean;
 }
 
-export const BLOCKS_WITH_PARENS: readonly string[] = [
-  'if',
-  'else if',
-  'for',
-  'switch',
-  'case',
-  'defer',
-];
+const BLOCKS_WITH_PARENS: readonly string[] = ['if', 'else if', 'for', 'switch', 'case', 'defer'];
 
-export const BLOCKS_WITHOUT_PARENS: readonly string[] = [
+const BLOCKS_WITHOUT_PARENS: readonly string[] = [
   'else',
   'empty',
   'placeholder',

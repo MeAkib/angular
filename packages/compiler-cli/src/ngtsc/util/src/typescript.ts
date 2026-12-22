@@ -93,7 +93,7 @@ export function isDeclaration(node: ts.Node): node is ts.Declaration {
   return isValueDeclaration(node) || isTypeDeclaration(node);
 }
 
-export function isValueDeclaration(
+function isValueDeclaration(
   node: ts.Node,
 ): node is ts.ClassDeclaration | ts.FunctionDeclaration | ts.VariableDeclaration {
   return (

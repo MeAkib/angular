@@ -12,7 +12,7 @@ export function getIntParameter(name: string) {
   return parseInt(getStringParameter(name), 10);
 }
 
-export function getStringParameter(name: string) {
+function getStringParameter(name: string) {
   const els = document.querySelectorAll(`input[name="${name}"]`);
   let value: any;
   let el: any;

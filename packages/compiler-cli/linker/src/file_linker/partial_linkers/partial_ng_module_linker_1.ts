@@ -46,7 +46,7 @@ export class PartialNgModuleLinkerVersion1<TExpression> implements PartialLinker
 /**
  * Derives the `R3NgModuleMetadata` structure from the AST object.
  */
-export function toR3NgModuleMeta<TExpression>(
+function toR3NgModuleMeta<TExpression>(
   metaObj: AstObject<R3DeclareNgModuleMetadata, TExpression>,
   supportJit: boolean,
 ): R3NgModuleMetadata {

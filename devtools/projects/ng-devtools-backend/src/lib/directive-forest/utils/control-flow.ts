@@ -35,7 +35,7 @@ export function isControlFlowBlock(node: Node, iterator: ControlFlowBlocksIterat
   return node === currentBlock?.hostNode || node === currentBlock?.rootNodes[0];
 }
 
-export function mapToDevtoolsControlFlowModel(
+function mapToDevtoolsControlFlowModel(
   block: ControlFlowBlockInternal,
   iteratorCurrentIdx: number,
   rootId: number,

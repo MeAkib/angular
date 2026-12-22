@@ -38,7 +38,7 @@ export interface CodeActionContext {
  * When the editor tries to fix the all same type of diagnostics selected by the user in the
  * `scope`, this context will be provided to the `CodeActionMeta` which could handle the `fixId`.
  */
-export interface CodeFixAllContext {
+interface CodeFixAllContext {
   scope: ts.CombinedCodeFixScope;
   compiler: NgCompiler;
   // https://github.com/microsoft/TypeScript/blob/5c4caafc2a2d0fceb03fce80fb14d3ee4407d918/src/services/types.ts#L781-L785

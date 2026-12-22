@@ -31,7 +31,7 @@ export interface TcbBoundAttribute {
 /**
  * An input binding that corresponds with a field of a directive.
  */
-export interface TcbDirectiveBoundInput {
+interface TcbDirectiveBoundInput {
   type: 'binding';
 
   /**
@@ -63,7 +63,7 @@ export interface TcbDirectiveBoundInput {
 /**
  * Indicates that a certain field of a directive does not have a corresponding input binding.
  */
-export interface TcbDirectiveUnsetInput {
+interface TcbDirectiveUnsetInput {
   type: 'unset';
 
   /**

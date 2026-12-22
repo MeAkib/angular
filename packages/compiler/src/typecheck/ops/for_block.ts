@@ -75,7 +75,7 @@ export class TcbForOfOp extends TcbOp {
   }
 }
 
-export class TcbForLoopTrackTranslator extends TcbExpressionTranslator {
+class TcbForLoopTrackTranslator extends TcbExpressionTranslator {
   private allowedVariables: Set<Variable>;
 
   constructor(

@@ -18,7 +18,7 @@ import {childNodesAsList, hasClass, hasStyle, isCommentNode} from '../src/browse
  *
  * Note: These matchers will only work in a browser environment.
  */
-export interface NgMatchers<T = any> extends jasmine.Matchers<T> {
+interface NgMatchers<T = any> extends jasmine.Matchers<T> {
   /**
    * Expect the element to have exactly the given text.
    *

@@ -547,7 +547,7 @@ export type DependencyDef = DirectiveDef<unknown> | ComponentDef<unknown> | Pipe
 
 export type DirectiveTypesOrFactory = (() => DirectiveTypeList) | DirectiveTypeList;
 
-export type DirectiveTypeList = (DirectiveType<any> | ComponentType<any> | Type<any>)[];
+type DirectiveTypeList = (DirectiveType<any> | ComponentType<any> | Type<any>)[];
 /* Type as workaround for: Microsoft/TypeScript/issues/4881 */
 
 export type DependencyType = DirectiveType<any> | ComponentType<any> | PipeType<any> | Type<any>;
@@ -569,7 +569,7 @@ export type PipeDefList = PipeDef<any>[];
 
 export type PipeTypesOrFactory = (() => PipeTypeList) | PipeTypeList;
 
-export type PipeTypeList = (PipeType<any> | Type<any>)[];
+type PipeTypeList = (PipeType<any> | Type<any>)[];
 /* Type as workaround for: Microsoft/TypeScript/issues/4881 */
 
 /**

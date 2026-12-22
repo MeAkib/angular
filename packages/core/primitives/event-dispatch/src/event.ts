@@ -119,7 +119,7 @@ export function preventDefault(e: Event) {
  * @param e The event to get the target of.
  * @return The target element.
  */
-export function getTarget(e: Event): Element {
+function getTarget(e: Event): Element {
   let el = e.target as Element;
 
   // In Firefox, the event may have a text node as its target. We always
@@ -457,7 +457,7 @@ export function createMouseSpecialEvent(e: Event, target: Element): Event {
  *
  * @param event A touch event.
  */
-export function getTouchData(
+function getTouchData(
   event: TouchEvent,
 ): {clientX: number; clientY: number; screenX: number; screenY: number} | null {
   const touch =
@@ -563,7 +563,7 @@ const ACTION_KEY_TO_KEYCODE: {[key: string]: number} = {
  * keys (enter and/or space) that should activate them. A value of zero means
  * that both should activate them.
  */
-export const IDENTIFIER_TO_KEY_TRIGGER_MAPPING: {[key: string]: number} = {
+const IDENTIFIER_TO_KEY_TRIGGER_MAPPING: {[key: string]: number} = {
   'A': KeyCode.ENTER,
   'BUTTON': 0,
   'CHECKBOX': KeyCode.SPACE,
@@ -614,7 +614,7 @@ function isTextControl(el: Element): boolean {
  * @param el The element.
  * @return If the given element is a native HTML control.
  */
-export function isNativeHTMLControl(el: Element): boolean {
+function isNativeHTMLControl(el: Element): boolean {
   return el.tagName.toUpperCase() in NATIVE_HTML_CONTROLS;
 }
 

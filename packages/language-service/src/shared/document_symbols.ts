@@ -115,7 +115,7 @@ export function getDocumentSymbolsForTemplate(
 /**
  * Visitor that walks the template AST and creates document symbols.
  */
-export class TemplateSymbolVisitor extends TmplAstRecursiveVisitor {
+class TemplateSymbolVisitor extends TmplAstRecursiveVisitor {
   private readonly symbols: SharedTemplateDocumentSymbol[] = [];
   private readonly symbolStack: SharedTemplateDocumentSymbol[][] = [];
   /**

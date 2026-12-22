@@ -149,7 +149,7 @@ export async function ensureDocument(): Promise<void> {
  * Restore the state of `Document` between tests.
  * @publicApi
  */
-export function cleanupDocument(): void {
+function cleanupDocument(): void {
   if (savedDocument) {
     (global as any).document = savedDocument;
     (global as any).window = undefined;

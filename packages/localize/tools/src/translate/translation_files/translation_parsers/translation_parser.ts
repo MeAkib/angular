@@ -13,7 +13,7 @@ import {Diagnostics} from '../../../diagnostics';
  * Indicates that a parser can parse a given file, with a hint that can be used to speed up actual
  * parsing.
  */
-export interface CanParseAnalysis<Hint> {
+interface CanParseAnalysis<Hint> {
   canParse: true;
   diagnostics: Diagnostics;
   hint: Hint;
@@ -22,7 +22,7 @@ export interface CanParseAnalysis<Hint> {
 /**
  * Indicates that a parser cannot parse a given file with diagnostics as why this is.
  * */
-export interface CannotParseAnalysis {
+interface CannotParseAnalysis {
   canParse: false;
   diagnostics: Diagnostics;
 }

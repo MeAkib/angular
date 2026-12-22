@@ -131,7 +131,7 @@ export const DATA_URL_WARN_LIMIT = 4000;
 export const DATA_URL_ERROR_LIMIT = 10000;
 
 /** Info about built-in loaders we can test for. */
-export const BUILT_IN_LOADERS = [
+const BUILT_IN_LOADERS = [
   imgixLoaderInfo,
   imageKitLoaderInfo,
   cloudinaryLoaderInfo,
@@ -1473,7 +1473,7 @@ function unwrapSafeUrl(value: string | SafeValue): string {
 
 // Transform function to handle inputs which may be booleans, strings, or string representations
 // of boolean values. Used for the placeholder attribute.
-export function booleanOrUrlAttribute(value: boolean | string): boolean | string {
+function booleanOrUrlAttribute(value: boolean | string): boolean | string {
   if (typeof value === 'string' && value !== 'true' && value !== 'false' && value !== '') {
     return value;
   }

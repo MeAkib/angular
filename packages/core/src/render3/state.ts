@@ -816,7 +816,7 @@ export function ɵɵnamespaceHTML() {
  * Sets the namespace used to create elements to `null`, which forces element creation to use
  * `createElement` rather than `createElementNS`.
  */
-export function namespaceHTMLInternal() {
+function namespaceHTMLInternal() {
   instructionState.lFrame.currentNamespace = null;
 }
 

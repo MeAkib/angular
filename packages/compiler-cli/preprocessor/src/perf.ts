@@ -97,7 +97,7 @@ export interface TraceEvent {
   args?: Record<string, unknown>;
 }
 
-export interface RustQueryStats {
+interface RustQueryStats {
   count: number;
   cacheHits: number;
   busyUs: number;
@@ -109,7 +109,7 @@ export interface RustQueryStats {
   slowest?: RustSlowQuery[];
 }
 
-export interface RustSlowQuery {
+interface RustSlowQuery {
   /** Execution id, as in the query slices' `args.q`. */
   q: number;
   busyUs: number;
@@ -143,18 +143,18 @@ export interface AnalyzerPerfTake extends RustPerfTake {
   responseUs: number;
 }
 
-export interface SpanStats {
+interface SpanStats {
   count: number;
   selfUs: number;
   inclusiveUs: number;
 }
 
-export interface AsyncSpanStats {
+interface AsyncSpanStats {
   count: number;
   wallUs: number;
 }
 
-export interface NodeSummary {
+interface NodeSummary {
   /** Synchronous (`X`) sections on the main thread. */
   spans: Record<string, SpanStats>;
   /** Async per-file slices. Wall time is latency, since other files' work interleaves. */

@@ -42,7 +42,7 @@ export const $9 = 57;
 
 export const $A = 65;
 export const $E = 69;
-export const $F = 70;
+const $F = 70;
 export const $X = 88;
 export const $Z = 90;
 

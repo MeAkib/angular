@@ -49,7 +49,7 @@ export const ENABLE_ROOT_COMPONENT_BOOTSTRAP = new InjectionToken<boolean>(
   typeof ngDevMode !== 'undefined' && ngDevMode ? 'ENABLE_ROOT_COMPONENT_BOOTSTRAP' : '',
 );
 
-export interface BootstrapConfig {
+interface BootstrapConfig {
   platformInjector: Injector;
 }
 

@@ -203,11 +203,11 @@ export function readPatchedLView<T>(target: any): LView<T> | null {
   return null;
 }
 
-export function isComponentInstance(instance: any): boolean {
+function isComponentInstance(instance: any): boolean {
   return instance && instance.constructor && instance.constructor.ɵcmp;
 }
 
-export function isDirectiveInstance(instance: any): boolean {
+function isDirectiveInstance(instance: any): boolean {
   return instance && instance.constructor && instance.constructor.ɵdir;
 }
 

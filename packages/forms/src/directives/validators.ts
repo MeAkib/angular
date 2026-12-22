@@ -198,7 +198,7 @@ abstract class AbstractValidatorDirective implements Validator, OnChanges {
  * @description
  * Provider which adds `MaxValidator` to the `NG_VALIDATORS` multi-provider list.
  */
-export const MAX_VALIDATOR: Provider = {
+const MAX_VALIDATOR: Provider = {
   provide: NG_VALIDATORS,
   useExisting: forwardRef(() => MaxValidator),
   multi: true,
@@ -250,7 +250,7 @@ export class MaxValidator extends AbstractValidatorDirective {
  * @description
  * Provider which adds `MinValidator` to the `NG_VALIDATORS` multi-provider list.
  */
-export const MIN_VALIDATOR: Provider = {
+const MIN_VALIDATOR: Provider = {
   provide: NG_VALIDATORS,
   useExisting: forwardRef(() => MinValidator),
   multi: true,
@@ -357,7 +357,7 @@ export const REQUIRED_VALIDATOR: Provider = {
  * @description
  * Provider which adds `CheckboxRequiredValidator` to the `NG_VALIDATORS` multi-provider list.
  */
-export const CHECKBOX_REQUIRED_VALIDATOR: Provider = {
+const CHECKBOX_REQUIRED_VALIDATOR: Provider = {
   provide: NG_VALIDATORS,
   useExisting: forwardRef(() => CheckboxRequiredValidator),
   multi: true,
@@ -448,7 +448,7 @@ export class CheckboxRequiredValidator extends RequiredValidator {
  * @description
  * Provider which adds `EmailValidator` to the `NG_VALIDATORS` multi-provider list.
  */
-export const EMAIL_VALIDATOR: any = {
+const EMAIL_VALIDATOR: any = {
   provide: NG_VALIDATORS,
   useExisting: forwardRef(() => EmailValidator),
   multi: true,
@@ -540,7 +540,7 @@ export interface AsyncValidatorFn {
  * @description
  * Provider which adds `MinLengthValidator` to the `NG_VALIDATORS` multi-provider list.
  */
-export const MIN_LENGTH_VALIDATOR: any = {
+const MIN_LENGTH_VALIDATOR: any = {
   provide: NG_VALIDATORS,
   useExisting: forwardRef(() => MinLengthValidator),
   multi: true,
@@ -594,7 +594,7 @@ export class MinLengthValidator extends AbstractValidatorDirective {
  * @description
  * Provider which adds `MaxLengthValidator` to the `NG_VALIDATORS` multi-provider list.
  */
-export const MAX_LENGTH_VALIDATOR: any = {
+const MAX_LENGTH_VALIDATOR: any = {
   provide: NG_VALIDATORS,
   useExisting: forwardRef(() => MaxLengthValidator),
   multi: true,
@@ -648,7 +648,7 @@ export class MaxLengthValidator extends AbstractValidatorDirective {
  * @description
  * Provider which adds `PatternValidator` to the `NG_VALIDATORS` multi-provider list.
  */
-export const PATTERN_VALIDATOR: any = {
+const PATTERN_VALIDATOR: any = {
   provide: NG_VALIDATORS,
   useExisting: forwardRef(() => PatternValidator),
   multi: true,

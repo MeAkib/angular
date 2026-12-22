@@ -43,7 +43,7 @@ interface MaybeNgExtendedSourceFile extends ts.SourceFile {
 /**
  * A `ts.SourceFile` which has `NgExtension` data.
  */
-export interface NgExtendedSourceFile extends ts.SourceFile {
+interface NgExtendedSourceFile extends ts.SourceFile {
   /**
    * Overrides the type of `referencedFiles` to be writeable.
    */
@@ -55,7 +55,7 @@ export interface NgExtendedSourceFile extends ts.SourceFile {
 /**
  * Narrows a `ts.SourceFile` if it has an `NgExtension` property.
  */
-export function isExtended(sf: ts.SourceFile): sf is NgExtendedSourceFile {
+function isExtended(sf: ts.SourceFile): sf is NgExtendedSourceFile {
   return (sf as MaybeNgExtendedSourceFile)[NgExtension] !== undefined;
 }
 
@@ -83,7 +83,7 @@ export function sfExtensionData(sf: ts.SourceFile): NgExtensionData {
 /**
  * Data associated with a per-shim instance `ts.SourceFile`.
  */
-export interface NgFileShimData {
+interface NgFileShimData {
   generatedFrom: AbsoluteFsPath;
   extension: string;
 }

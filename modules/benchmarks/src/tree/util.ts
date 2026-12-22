@@ -66,7 +66,7 @@ function charValues(depth: number): string {
   return String.fromCharCode('A'.charCodeAt(0) + (depth % 26));
 }
 
-export function flattenTree(node: TreeNode, target: TreeNode[] = []): TreeNode[] {
+function flattenTree(node: TreeNode, target: TreeNode[] = []): TreeNode[] {
   target.push(node);
   if (node.left) {
     flattenTree(node.left, target);

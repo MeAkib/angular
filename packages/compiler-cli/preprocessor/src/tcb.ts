@@ -62,7 +62,7 @@ export interface TcbTargetInput {
   foreignImports?: nga.ForeignImportMetadata[] | null;
 }
 
-export interface PreparedTcbTarget {
+interface PreparedTcbTarget {
   comp: TcbTargetInput;
   typeCheckId: TypeCheckId;
   tcbMeta: TcbTypeCheckBlockMetadata;
@@ -107,7 +107,7 @@ export interface TcbResult {
  * source file, or of no template have no `TcbTemplateSource`; their spans index into the
  * component's source file.
  */
-export interface TcbTemplateSource {
+interface TcbTemplateSource {
   className?: string;
   templateFile?: string;
   templateUrlExpression?: {start: number; end: number};
@@ -120,7 +120,7 @@ export interface TcbTemplateSource {
  * TypeScript compiler plugin, or a TypeScript 7 compilation outside of this process) map TCB
  * diagnostics back to template locations. It is omitted if `templateSources` is empty.
  */
-export const TCB_TEMPLATE_SOURCES_COMMENT_PREFIX = 'ngp-tcb-template-sources:';
+const TCB_TEMPLATE_SOURCES_COMMENT_PREFIX = 'ngp-tcb-template-sources:';
 
 function getTcbTemplateSource(
   component: nga.ComponentMetadata | undefined,
@@ -351,7 +351,7 @@ export class TcbImportManager {
   }
 }
 
-export function qualifyTypeParameters(
+function qualifyTypeParameters(
   params: ReadonlyArray<ExtendedTcbTypeParameter> | undefined | null,
   env: TcbEnvironment,
   defaultModuleSpecifier?: string | null,
@@ -497,7 +497,7 @@ export function generateTypeCtorDeclarationFn(
 
 class ImportGenerationError extends Error {}
 
-export class TcbEnvironmentImpl implements TcbEnvironment {
+class TcbEnvironmentImpl implements TcbEnvironment {
   private readonly nextIds = {
     pipeInst: 1,
     typeCtor: 1,

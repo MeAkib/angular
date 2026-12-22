@@ -293,7 +293,7 @@ export function assertAllValuesPresent(control: any, isGroup: boolean, value: an
 }
 
 // IsAny checks if T is `any`, by checking a condition that couldn't possibly be true otherwise.
-export type ɵIsAny<T, Y, N> = 0 extends 1 & T ? Y : N;
+type ɵIsAny<T, Y, N> = 0 extends 1 & T ? Y : N;
 
 /**
  * `TypedOrUntyped` allows one of two different types to be selected, depending on whether the Forms

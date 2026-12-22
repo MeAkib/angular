@@ -118,7 +118,7 @@ export function ɵɵanimateEnter(value: string | AnimationClassBindingFn): typeo
   return ɵɵanimateEnter; // For chaining
 }
 
-export function runEnterAnimation(
+function runEnterAnimation(
   lView: LView,
   tNode: TNode,
   value: string | AnimationClassBindingFn,

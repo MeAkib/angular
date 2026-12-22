@@ -39,7 +39,7 @@ export class PartialPipeLinkerVersion1<TExpression> implements PartialLinker<TEx
 /**
  * Derives the `R3PipeMetadata` structure from the AST object.
  */
-export function toR3PipeMeta<TExpression>(
+function toR3PipeMeta<TExpression>(
   metaObj: AstObject<R3DeclarePipeMetadata, TExpression>,
   version: string,
 ): R3PipeMetadata {

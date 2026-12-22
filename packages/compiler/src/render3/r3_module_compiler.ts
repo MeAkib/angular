@@ -126,7 +126,7 @@ export interface R3NgModuleMetadataGlobal extends R3NgModuleMetadataCommon {
  * Metadata required by the module compiler in local mode to generate a module def (`ɵmod`) for a
  * type.
  */
-export interface R3NgModuleMetadataLocal extends R3NgModuleMetadataCommon {
+interface R3NgModuleMetadataLocal extends R3NgModuleMetadataCommon {
   kind: R3NgModuleMetadataKind.Local;
 
   /**
@@ -162,7 +162,7 @@ export interface R3NgModuleMetadataLocal extends R3NgModuleMetadataCommon {
  * Metadata required by the module compiler in isolated mode to generate a module def (`ɵmod`) for a
  * type.
  */
-export interface R3NgModuleMetadataIsolated extends R3NgModuleMetadataCommon {
+interface R3NgModuleMetadataIsolated extends R3NgModuleMetadataCommon {
   kind: R3NgModuleMetadataKind.Isolated;
 
   /**

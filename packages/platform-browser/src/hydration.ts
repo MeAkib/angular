@@ -61,7 +61,6 @@ export interface HydrationFeature<FeatureKind extends HydrationFeatureKind> {
 function hydrationFeature<FeatureKind extends HydrationFeatureKind>(
   ɵkind: FeatureKind,
   ɵproviders: Provider[] = [],
-  ɵoptions: unknown = {},
 ): HydrationFeature<FeatureKind> {
   return {ɵkind, ɵproviders};
 }

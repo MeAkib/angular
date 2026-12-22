@@ -30,7 +30,7 @@ import {
 } from './locale_data_api';
 import {RuntimeErrorCode} from '../errors';
 
-export const ISO8601_DATE_REGEX =
+const ISO8601_DATE_REGEX =
   /^(\d{4,})-?(\d\d)-?(\d\d)(?:T(\d\d)(?::?(\d\d)(?::?(\d\d)(?:\.(\d+))?)?)?(Z|([+-])(\d\d):?(\d\d))?)?$/;
 //    1        2       3         4          5          6          7          8  9     10      11
 // tslint:disable-next-line:no-toplevel-property-access
@@ -972,7 +972,7 @@ export function toDate(value: string | number | Date): Date {
  * Converts a date in ISO8601 to a Date.
  * Used instead of `Date.parse` because of browser discrepancies.
  */
-export function isoStringToDate(match: RegExpMatchArray): Date {
+function isoStringToDate(match: RegExpMatchArray): Date {
   const date = new Date(0);
   let tzHour = 0;
   let tzMin = 0;

@@ -640,7 +640,7 @@ export function isStaticSourceNode(
  * (`\n`, `\'`, `\u00e9`, line continuations) or where a template literal's value normalizes
  * CRLF line endings to LF. ngtsc always normalizes ICU line endings for such a template.
  */
-export function parseDirectInlineTemplate(
+function parseDirectInlineTemplate(
   sourceText: string,
   filePath: string,
   contentSpan: nga.SpanMetadata,

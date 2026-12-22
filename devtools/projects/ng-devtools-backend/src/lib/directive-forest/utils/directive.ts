@@ -157,7 +157,7 @@ export function elementToDirectiveNames(element: HTMLElement): string[] {
     .filter((dir) => !!dir);
 }
 
-export function getDirectivesFromElement(element: HTMLElement): {
+function getDirectivesFromElement(element: HTMLElement): {
   component: unknown | null;
   directives: unknown[];
 } {

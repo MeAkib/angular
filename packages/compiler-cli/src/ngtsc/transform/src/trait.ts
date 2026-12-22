@@ -67,7 +67,7 @@ export const Trait = {
 /**
  * The part of the `Trait` interface that's common to all trait states.
  */
-export interface TraitBase<D, A, S extends SemanticSymbol | null, R> {
+interface TraitBase<D, A, S extends SemanticSymbol | null, R> {
   /**
    * Current state of the trait.
    *
@@ -94,8 +94,12 @@ export interface TraitBase<D, A, S extends SemanticSymbol | null, R> {
  *
  * Pending traits have yet to be analyzed in any way.
  */
-export interface PendingTrait<D, A, S extends SemanticSymbol | null, R>
-  extends TraitBase<D, A, S, R> {
+export interface PendingTrait<D, A, S extends SemanticSymbol | null, R> extends TraitBase<
+  D,
+  A,
+  S,
+  R
+> {
   state: TraitState.Pending;
 
   /**
@@ -122,8 +126,12 @@ export interface PendingTrait<D, A, S extends SemanticSymbol | null, R>
  *
  * This is a terminal state.
  */
-export interface SkippedTrait<D, A, S extends SemanticSymbol | null, R>
-  extends TraitBase<D, A, S, R> {
+export interface SkippedTrait<D, A, S extends SemanticSymbol | null, R> extends TraitBase<
+  D,
+  A,
+  S,
+  R
+> {
   state: TraitState.Skipped;
 }
 
@@ -132,8 +140,12 @@ export interface SkippedTrait<D, A, S extends SemanticSymbol | null, R>
  *
  * Analyzed traits have analysis results available, and are eligible for resolution.
  */
-export interface AnalyzedTrait<D, A, S extends SemanticSymbol | null, R>
-  extends TraitBase<D, A, S, R> {
+export interface AnalyzedTrait<D, A, S extends SemanticSymbol | null, R> extends TraitBase<
+  D,
+  A,
+  S,
+  R
+> {
   state: TraitState.Analyzed;
   symbol: S;
 
@@ -163,8 +175,12 @@ export interface AnalyzedTrait<D, A, S extends SemanticSymbol | null, R>
  *
  * This is a terminal state.
  */
-export interface ResolvedTrait<D, A, S extends SemanticSymbol | null, R>
-  extends TraitBase<D, A, S, R> {
+export interface ResolvedTrait<D, A, S extends SemanticSymbol | null, R> extends TraitBase<
+  D,
+  A,
+  S,
+  R
+> {
   state: TraitState.Resolved;
   symbol: S;
 

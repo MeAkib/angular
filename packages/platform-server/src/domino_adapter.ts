@@ -15,7 +15,7 @@ import {RuntimeErrorCode} from './errors';
 // g3-only import domino from 'domino';
 import domino from '../third_party/domino/bundled-domino'; // 3p-only
 
-export function setDomTypes() {
+function setDomTypes() {
   // Make all Domino types available in the global env.
   // NB: Any changes here should also be done in `packages/platform-server/init/src/shims.ts`.
   Object.assign(globalThis, domino.impl);

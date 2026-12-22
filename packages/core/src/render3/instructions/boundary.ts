@@ -33,7 +33,7 @@ import {getExistingTNode, getLContainer} from './control_flow';
  *
  * @publicApi 22.2
  */
-export class BoundaryError extends Error {
+class BoundaryError extends Error {
   constructor(message: string, options?: {cause?: unknown}) {
     super(message, options);
     this.name = 'BoundaryError';

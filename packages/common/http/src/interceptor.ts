@@ -150,7 +150,7 @@ export function interceptorChainEndFn(
  * Constructs a `ChainedInterceptorFn` which adapts a legacy `HttpInterceptor` to the
  * `ChainedInterceptorFn` interface.
  */
-export function adaptLegacyInterceptorToChain(
+function adaptLegacyInterceptorToChain(
   chainTailFn: ChainedInterceptorFn<any>,
   interceptor: HttpInterceptor,
 ): ChainedInterceptorFn<any> {

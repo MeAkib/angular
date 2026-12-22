@@ -208,7 +208,7 @@ export interface DefaultHostConfig {
   nodeModulesPathOverride?: string;
 }
 
-export interface AngularFieldMetadata {
+interface AngularFieldMetadata {
   kind: string;
   input?: InputMetadata;
   output?: OutputMetadata;
@@ -216,7 +216,7 @@ export interface AngularFieldMetadata {
   coercion?: string;
 }
 
-export interface ControlCreateMetadata {
+interface ControlCreateMetadata {
   passThroughInput?: string | null;
 }
 
@@ -486,7 +486,7 @@ export interface DeclarationMetadata {
   resolvedHostDirectives?: Array<ResolvedHostDirectiveMetadata>;
 }
 
-export interface DeclarationTuple {
+interface DeclarationTuple {
   /** The local binding: `Bar` in `import {Foo as Bar}`. */
   localName: string;
   /**
@@ -497,7 +497,7 @@ export interface DeclarationTuple {
   importSource?: string;
 }
 
-export interface DeclaringNgModule {
+interface DeclaringNgModule {
   filePath: string;
   symbolId: number;
 }
@@ -507,7 +507,7 @@ export interface DeclaringNgModule {
  * per-member entries ngtsc builds for the property-decorator map of `ɵsetClassMetadata`.
  * https://github.com/angular/angular/blob/83622ee/packages/compiler-cli/src/ngtsc/annotations/common/src/metadata.ts#L91-L131
  */
-export interface DecoratedMemberMetadata {
+interface DecoratedMemberMetadata {
   propertyName: string;
   /** Whether the member name must be quoted (the name node is a string literal). */
   isStringLiteral: boolean;
@@ -675,7 +675,7 @@ export interface HostPropertyMetadata {
 }
 
 /** How to write an import for a symbol, if the consumer decides it needs one. */
-export interface ImportableRef {
+interface ImportableRef {
   /** Module specifier to import from. */
   specifier: string;
   /** Exported symbol name on `specifier`. */
@@ -683,7 +683,7 @@ export interface ImportableRef {
 }
 
 /** One binding introduced by a static `import` declaration. */
-export interface ImportBindingMetadata {
+interface ImportBindingMetadata {
   /** Source span of the individual specifier (`Foo`, `Foo as Bar`, `type Foo`, or `* as ns`). */
   span: SpanMetadata;
   /** Identifier bound in the importing file. */
@@ -721,14 +721,14 @@ export interface ImportDeclarationMetadata {
 }
 
 /** A top-level `import X = …` statement, which the emitter hoists like the `import` declarations. */
-export interface ImportEqualsDeclarationMetadata {
+interface ImportEqualsDeclarationMetadata {
   /** Statement span, including a leading `export`. */
   span: SpanMetadata;
   /** `span` extended over any trailing line terminator for clean removal. */
   removalSpan: SpanMetadata;
 }
 
-export interface InjectableMetadata {
+interface InjectableMetadata {
   decoratorName?: string;
   providedIn?: ProviderField;
   useClass?: ProviderField;
@@ -752,7 +752,7 @@ export interface InputMetadata {
   isCoerced: boolean;
 }
 
-export enum IsolatedTypeElementKind {
+enum IsolatedTypeElementKind {
   /**
    * `typeof <span|refs>`: an entity-name expression (`Foo`, `ns.Foo`), optionally
    * pre-evaluated to one or more references when it aliases a local const.
@@ -886,7 +886,7 @@ export interface OutputMetadata {
   isSignal: boolean;
 }
 
-export interface PipeMetadata {
+interface PipeMetadata {
   decoratorName?: string;
   name?: string | null;
   pure?: boolean;
@@ -923,7 +923,7 @@ export interface QueryMetadata {
   propertySpan?: SpanMetadata;
 }
 
-export interface RawInjectorImportMetadata {
+interface RawInjectorImportMetadata {
   index: number;
   span: SpanMetadata;
 }
@@ -971,7 +971,7 @@ export interface ResolvedResource {
   content?: string;
 }
 
-export interface ServiceMetadata {
+interface ServiceMetadata {
   decoratorName?: string;
   autoProvided?: boolean;
   factory?: ProviderField;
@@ -1000,7 +1000,7 @@ export interface SpanMetadata {
   end: number;
 }
 
-export interface TemplateGuardMetadata {
+interface TemplateGuardMetadata {
   inputName: string;
   type: string;
 }
@@ -1031,12 +1031,12 @@ export interface TestAnalyzerOptions {
 }
 
 /** Text to splice into the source at `position`, a UTF-16 offset. */
-export interface TextInsertionMetadata {
+interface TextInsertionMetadata {
   position: number;
   text: string;
 }
 
-export interface TransformMetadata {
+interface TransformMetadata {
   kind: string;
   span: SpanMetadata;
   typeSpan?: SpanMetadata;

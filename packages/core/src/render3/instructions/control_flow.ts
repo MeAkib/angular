@@ -141,7 +141,7 @@ export function ɵɵconditionalBranchCreate(
 /**
  * Shared internal function to create a control flow branch (e.g. for @case, @else, @error).
  */
-export function createControlFlowBranch(
+function createControlFlowBranch(
   index: number,
   templateFn: ComponentTemplate<any> | null,
   decls: number,

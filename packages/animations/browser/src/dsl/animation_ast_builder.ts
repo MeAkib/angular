@@ -607,7 +607,7 @@ function normalizeParams(obj: {[key: string]: any} | any): {[key: string]: any} 
   return obj ? {...obj} : null;
 }
 
-export type StyleTimeTuple = {
+type StyleTimeTuple = {
   startTime: number;
   endTime: number;
 };

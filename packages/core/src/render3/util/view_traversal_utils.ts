@@ -22,7 +22,7 @@ import {getComponentLViewByIndex, getLViewParent} from './view_utils';
  *
  * @param componentOrLView any component or `LView`
  */
-export function getRootView<T>(componentOrLView: LView | {}): LView<T> {
+function getRootView<T>(componentOrLView: LView | {}): LView<T> {
   ngDevMode && assertDefined(componentOrLView, 'component');
   let lView = isLView(componentOrLView) ? componentOrLView : readPatchedLView(componentOrLView)!;
   while (lView && !isRootView(lView)) {

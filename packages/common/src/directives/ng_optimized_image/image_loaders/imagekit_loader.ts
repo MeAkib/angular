@@ -44,7 +44,7 @@ export const provideImageKitLoader: (path: string) => Provider[] = createImageLo
   ngDevMode ? ['https://ik.imagekit.io/mysite', 'https://subdomain.mysite.com'] : undefined,
 );
 
-export function createImagekitUrl(path: string, config: ImageLoaderConfig): string {
+function createImagekitUrl(path: string, config: ImageLoaderConfig): string {
   // Example of an ImageKit image URL:
   // https://ik.imagekit.io/demo/tr:w-300,h-300/medium_cafe_B1iTdD0C.jpg
   const {src, width} = config;

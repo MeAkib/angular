@@ -30,7 +30,7 @@ import {BenchmarkableExpandingRowModule} from './benchmarkable_expanding_row_mod
     </benchmark-area>`,
   standalone: false,
 })
-export class InitializationRoot implements AfterViewInit {
+class InitializationRoot implements AfterViewInit {
   @ViewChild(BenchmarkableExpandingRow, {static: true}) expandingRow!: BenchmarkableExpandingRow;
 
   ngAfterViewInit() {}
@@ -69,7 +69,7 @@ export class InitializationRoot implements AfterViewInit {
 // Component benchmarks must export a BenchmarkModule.
 export class ExpandingRowBenchmarkModule {}
 
-export async function execTimed(description: string, func: () => Promise<void>) {
+async function execTimed(description: string, func: () => Promise<void>) {
   console.time(description);
   await func();
   await nextTick(200);

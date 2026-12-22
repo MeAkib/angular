@@ -112,7 +112,7 @@ export type SingleNodeTarget =
  * banana-in-a-box syntax `[(ngModel)]="formValues.person"`, the position in the template for the
  * key `ngModel` refers to both the bound event `ngModelChange` and the input `ngModel`.
  */
-export type MultiNodeTarget = TwoWayBindingContext;
+type MultiNodeTarget = TwoWayBindingContext;
 
 /**
  * Differentiates the various kinds of `TargetNode`s.
@@ -153,7 +153,7 @@ export interface CallExpressionInArgContext {
 /**
  * A `TmplAstNode` template node that's targeted at a given position, with no additional context.
  */
-export interface RawTemplateNode {
+interface RawTemplateNode {
   kind: TargetNodeKind.RawTemplateNode;
   node: TmplAstNode;
 }

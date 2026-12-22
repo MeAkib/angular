@@ -38,7 +38,7 @@ export class PartialInjectableLinkerVersion1<TExpression> implements PartialLink
 /**
  * Derives the `R3InjectableMetadata` structure from the AST object.
  */
-export function toR3InjectableMeta<TExpression>(
+function toR3InjectableMeta<TExpression>(
   metaObj: AstObject<R3DeclareInjectableMetadata, TExpression>,
 ): R3InjectableMetadata {
   const typeExpr = metaObj.getValue('type');

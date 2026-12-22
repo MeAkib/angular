@@ -1907,7 +1907,7 @@ function recordSyntheticImportEdges(
   }
 }
 
-export function hasGraphPath(
+function hasGraphPath(
   graph: ReadonlyMap<number, ReadonlySet<number>>,
   start: number,
   target: number,

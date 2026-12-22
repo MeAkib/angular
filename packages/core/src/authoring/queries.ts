@@ -163,7 +163,7 @@ export function viewChildren<LocatorT, ReadT>(
   return createMultiResultQuerySignalFn<ReadT>(opts);
 }
 
-export function contentChildFn<LocatorT, ReadT>(
+function contentChildFn<LocatorT, ReadT>(
   locator: ProviderToken<LocatorT> | string,
   opts?: {
     descendants?: boolean;

@@ -84,7 +84,7 @@ export function removeFromAnimationQueue(injector: Injector, animationData: Anim
   }
 }
 
-export function scheduleAnimationQueue(injector: Injector) {
+function scheduleAnimationQueue(injector: Injector) {
   const animationQueue = injector.get(ANIMATION_QUEUE);
   // We only want to schedule the animation queue if it hasn't already been scheduled.
   if (!animationQueue.isScheduled) {

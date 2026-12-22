@@ -38,7 +38,7 @@ export class PartialFactoryLinkerVersion1<TExpression> implements PartialLinker<
 /**
  * Derives the `R3FactoryMetadata` structure from the AST object.
  */
-export function toR3FactoryMeta<TExpression>(
+function toR3FactoryMeta<TExpression>(
   metaObj: AstObject<R3DeclareFactoryMetadata, TExpression>,
 ): R3FactoryMetadata {
   const typeExpr = metaObj.getValue('type');

@@ -36,7 +36,7 @@ const fib = (n: number): number => {
   template: ` <h2>Base Case</h2> `,
   changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class BaseCaseComponent {
+class BaseCaseComponent {
   // This component serves as a base case for the recursive component.
 }
 
@@ -62,7 +62,7 @@ export class RecursiveComponent {
   selector: '[appSvgDemo]',
   template: '<ng-content />',
 })
-export class SvgDemoComponent {}
+class SvgDemoComponent {}
 
 @Component({
   templateUrl: 'todos.component.html',

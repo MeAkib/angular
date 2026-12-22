@@ -54,7 +54,7 @@ export function hasLocation(
   return message.location !== undefined;
 }
 
-export function compareLocations(
+function compareLocations(
   {location: location1}: ɵParsedMessage,
   {location: location2}: ɵParsedMessage,
 ): number {

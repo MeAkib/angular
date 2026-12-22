@@ -142,7 +142,7 @@ export class TcbDirectiveCtorOp extends TcbOp {
  * input expressions. This infers the widest possible supertype for the directive, which is used to
  * resolve any recursive references required to infer the real type.
  */
-export class TcbDirectiveCtorCircularFallbackOp extends TcbOp {
+class TcbDirectiveCtorCircularFallbackOp extends TcbOp {
   constructor(
     private tcb: Context,
     private scope: Scope,

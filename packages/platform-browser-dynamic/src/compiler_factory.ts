@@ -16,7 +16,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 
-export const COMPILER_PROVIDERS = <StaticProvider[]>[
+const COMPILER_PROVIDERS = <StaticProvider[]>[
   {provide: Compiler, useFactory: () => new Compiler()},
 ];
 /**

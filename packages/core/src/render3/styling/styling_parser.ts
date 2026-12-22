@@ -159,7 +159,7 @@ export function parseStyleNext(text: string, startIndex: number): number {
  * Reset the global state of the styling parser.
  * @param text The styling text to parse.
  */
-export function resetParserState(text: string): void {
+function resetParserState(text: string): void {
   parserState.key = 0;
   parserState.keyEnd = 0;
   parserState.value = 0;
@@ -176,7 +176,7 @@ export function resetParserState(text: string): void {
  * @returns Index of next non-whitespace character (May be the same as `start` if no whitespace at
  *          that location.)
  */
-export function consumeWhitespace(text: string, startIndex: number, endIndex: number): number {
+function consumeWhitespace(text: string, startIndex: number, endIndex: number): number {
   while (startIndex < endIndex && text.charCodeAt(startIndex) <= CharCode.SPACE) {
     startIndex++;
   }
@@ -191,7 +191,7 @@ export function consumeWhitespace(text: string, startIndex: number, endIndex: nu
  * @param endIndex Ending index of character where the scan should end.
  * @returns Index after last char in class token.
  */
-export function consumeClassToken(text: string, startIndex: number, endIndex: number): number {
+function consumeClassToken(text: string, startIndex: number, endIndex: number): number {
   while (startIndex < endIndex && text.charCodeAt(startIndex) > CharCode.SPACE) {
     startIndex++;
   }
@@ -206,7 +206,7 @@ export function consumeClassToken(text: string, startIndex: number, endIndex: nu
  * @param endIndex Ending index of character where the scan should end.
  * @returns Index after last style key character.
  */
-export function consumeStyleKey(text: string, startIndex: number, endIndex: number): number {
+function consumeStyleKey(text: string, startIndex: number, endIndex: number): number {
   let ch: number;
   while (
     startIndex < endIndex &&
@@ -228,7 +228,7 @@ export function consumeStyleKey(text: string, startIndex: number, endIndex: numb
  * @param endIndex Ending index of character where the scan should end.
  * @returns Index after separator and surrounding whitespace.
  */
-export function consumeSeparator(
+function consumeSeparator(
   text: string,
   startIndex: number,
   endIndex: number,
@@ -252,7 +252,7 @@ export function consumeSeparator(
  * @param endIndex Ending index of character where the scan should end.
  * @returns Index after last style value character.
  */
-export function consumeStyleValue(text: string, startIndex: number, endIndex: number): number {
+function consumeStyleValue(text: string, startIndex: number, endIndex: number): number {
   let ch1 = -1; // 1st previous character
   let ch2 = -1; // 2nd previous character
   let ch3 = -1; // 3rd previous character
@@ -292,7 +292,7 @@ export function consumeStyleValue(text: string, startIndex: number, endIndex: nu
  * @param endIndex Ending index of character where the scan should end.
  * @returns Index after quoted characters.
  */
-export function consumeQuotedText(
+function consumeQuotedText(
   text: string,
   quoteCharCode: number,
   startIndex: number,

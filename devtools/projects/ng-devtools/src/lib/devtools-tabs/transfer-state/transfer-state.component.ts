@@ -44,7 +44,7 @@ interface TransferStateItem {
   isCopied?: boolean;
 }
 
-export const COPY_FEEDBACK_TIMEOUT = 2000;
+const COPY_FEEDBACK_TIMEOUT = 2000;
 export const LOADING_TIMEOUT = 5000;
 
 // Per-entry bytes are measured as `"key":value` so summing them across the

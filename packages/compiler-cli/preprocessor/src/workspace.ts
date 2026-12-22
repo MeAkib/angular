@@ -19,7 +19,7 @@ export interface WorkspaceConfig {
   styles: Array<string | {input: string; bundleName?: string; inject?: boolean}>;
 }
 
-export function stripJsonComments(json: string): string {
+function stripJsonComments(json: string): string {
   // Strip // and /* ... */ comments, safely ignoring strings
   return json.replace(/"(?:[^"\\]|\\.)*"|(\/\/.*|\/\*[\s\S]*?\*\/)/g, (m, g) => (g ? '' : m));
 }

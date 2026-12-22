@@ -468,15 +468,15 @@ const setupInspector = (messageBus: MessageBus<Events>): ComponentInspector => {
   return inspector;
 };
 
-export interface SerializableDirectiveInstanceType extends DirectiveType {
+interface SerializableDirectiveInstanceType extends DirectiveType {
   id: number;
 }
 
-export interface SerializableComponentInstanceType extends ComponentType {
+interface SerializableComponentInstanceType extends ComponentType {
   id: number;
 }
 
-export interface SerializableComponentTreeNode extends DevToolsNode<
+interface SerializableComponentTreeNode extends DevToolsNode<
   SerializableDirectiveInstanceType,
   SerializableComponentInstanceType
 > {
@@ -754,7 +754,7 @@ const getSignalTransitiveDependencies =
   };
 
 // Route data needs to be serializable to be sent over the message bus.
-export function sanitizeRouteData(route: Route): Route {
+function sanitizeRouteData(route: Route): Route {
   if (route.data) {
     route.data = sanitizeObject(route.data);
   }

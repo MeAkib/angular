@@ -38,7 +38,7 @@ export interface CompatChildFieldNodeOptions extends ChildFieldNodeOptions {
 /**
  * Root Field Node options also exposing control property.
  */
-export interface CompatRootFieldNodeOptions extends RootFieldNodeOptions {
+interface CompatRootFieldNodeOptions extends RootFieldNodeOptions {
   control: Signal<AbstractControl>;
 }
 

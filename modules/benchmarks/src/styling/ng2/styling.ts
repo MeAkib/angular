@@ -44,7 +44,7 @@ import {BrowserModule} from '@angular/platform-browser';
   `,
   standalone: false,
 })
-export class StylingComponent {
+class StylingComponent {
   data: number[] = [];
   exp: string = 'bar';
   tplRefIdx: number = 0;

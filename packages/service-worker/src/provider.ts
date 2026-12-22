@@ -29,7 +29,7 @@ export const SCRIPT = new InjectionToken<string>(
   typeof ngDevMode !== 'undefined' && ngDevMode ? 'NGSW_REGISTER_SCRIPT' : '',
 );
 
-export function ngswAppInitializer(): void {
+function ngswAppInitializer(): void {
   if (typeof ngServerMode !== 'undefined' && ngServerMode) {
     return;
   }

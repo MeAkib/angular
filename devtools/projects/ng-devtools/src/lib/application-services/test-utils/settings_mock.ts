@@ -11,7 +11,7 @@ import {Settings} from '../settings';
 import {SettingsStore} from '../settings_store';
 import {ThemePreference} from '../theme_types';
 
-export class SettingsMock extends Settings {
+class SettingsMock extends Settings {
   showCommentNodes = signal(false);
   performanceTrack = signal(false);
   theme = signal<ThemePreference>('system');

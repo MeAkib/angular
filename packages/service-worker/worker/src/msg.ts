@@ -28,7 +28,7 @@ export function isMsgActivateUpdate(msg: MsgAny): msg is MsgActivateUpdate {
   return msg.action === 'ACTIVATE_UPDATE';
 }
 
-export interface MsgCheckVersion {
+interface MsgCheckVersion {
   action: 'CHECK_VERSION';
   nonce: number;
 }

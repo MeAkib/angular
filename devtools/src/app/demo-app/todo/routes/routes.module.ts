@@ -36,7 +36,7 @@ export const resolverFn: ResolveFn<any> = (
   return {data: 'Resolved Data from resolverFn'};
 };
 
-export const activateGuard: CanActivateFn = (
+const activateGuard: CanActivateFn = (
   route: ActivatedRouteSnapshot,
   state: RouterStateSnapshot,
 ) => {

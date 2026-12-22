@@ -116,7 +116,7 @@ export class CompatFieldAdapter implements FieldAdapter {
  * Creates a CompatFieldNode from options.
  * @param options
  */
-export function createCompatNode(options: FieldNodeOptions) {
+function createCompatNode(options: FieldNodeOptions) {
   const control = (
     options.kind === 'root'
       ? options.value

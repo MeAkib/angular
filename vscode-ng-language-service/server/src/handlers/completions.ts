@@ -169,7 +169,7 @@ enum CompletionKind {
  * service to determine the context for the original completion request, in order to return more
  * detailed results.
  */
-export interface NgCompletionOriginData {
+interface NgCompletionOriginData {
   /**
    * Used to validate the type of `lsp.CompletionItem.data` is correct, since that field is type
    * `any`.
@@ -185,7 +185,7 @@ export interface NgCompletionOriginData {
 /**
  * Extract `NgCompletionOriginData` from an `lsp.CompletionItem` if present.
  */
-export function readNgCompletionData(item: lsp.CompletionItem): NgCompletionOriginData | null {
+function readNgCompletionData(item: lsp.CompletionItem): NgCompletionOriginData | null {
   if (item.data === undefined) {
     return null;
   }

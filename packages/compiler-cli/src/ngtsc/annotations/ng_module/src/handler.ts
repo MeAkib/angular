@@ -1332,7 +1332,7 @@ function isModuleIdExpression(expr: ts.Expression): boolean {
   );
 }
 
-export interface TopLevelImportedExpression {
+interface TopLevelImportedExpression {
   expression: ts.Expression;
   resolvedReferences: Array<Reference<ClassDeclaration>>;
   hasModuleWithProviders: boolean;

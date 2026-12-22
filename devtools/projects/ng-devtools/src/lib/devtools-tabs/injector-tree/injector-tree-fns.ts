@@ -122,7 +122,7 @@ export function equalInjector(a: SerializedInjector, b: SerializedInjector): boo
   return a.id === b.id;
 }
 
-export function findExistingPath(
+function findExistingPath(
   path: InjectorTreeNode[],
   value: SerializedInjector,
 ): InjectorTreeNode | null {

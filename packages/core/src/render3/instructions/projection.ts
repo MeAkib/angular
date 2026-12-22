@@ -41,7 +41,7 @@ import {declareNoDirectiveHostTemplate} from './template';
  * node's attributes. If present, it will check whether the ngProjectAs selector
  * matches any of the projection slot selectors.
  */
-export function matchingProjectionSlotIndex(
+function matchingProjectionSlotIndex(
   tNode: TNode,
   projectionSlots: ProjectionSlots,
 ): number | null {

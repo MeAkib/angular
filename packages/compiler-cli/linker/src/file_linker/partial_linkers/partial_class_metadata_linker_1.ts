@@ -37,7 +37,7 @@ export class PartialClassMetadataLinkerVersion1<TExpression> implements PartialL
 /**
  * Derives the `R3ClassMetadata` structure from the AST object.
  */
-export function toR3ClassMetadata<TExpression>(
+function toR3ClassMetadata<TExpression>(
   metaObj: AstObject<R3DeclareClassMetadata, TExpression>,
 ): R3ClassMetadata {
   return {

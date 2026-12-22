@@ -19,7 +19,7 @@ export type RoutePropertyType =
   | 'matcher'
   | 'runGuardsAndResolvers';
 
-export type RouteGuard = 'canActivate' | 'canActivateChild' | 'canDeactivate' | 'canMatch';
+type RouteGuard = 'canActivate' | 'canActivateChild' | 'canDeactivate' | 'canMatch';
 
 type Routes = any;
 type Router = any;
@@ -62,7 +62,7 @@ function collectActiveRouteConfigs(
  * // activeRoutes is a Set<Route> containing all currently active route configurations
  * ```
  */
-export function getActiveRouteConfigs(router: Router): Set<AngularRoute> {
+function getActiveRouteConfigs(router: Router): Set<AngularRoute> {
   const rootActivatedRoute = router.routerState?.root;
   if (!rootActivatedRoute) {
     return new Set();

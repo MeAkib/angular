@@ -57,7 +57,7 @@ const ROUTER_DIRECTIVES = [RouterOutlet, RouterLink, RouterLinkActive, EmptyOutl
 /**
  * @docsNotRequired
  */
-export const ROUTER_FORROOT_GUARD = new InjectionToken<void>(
+const ROUTER_FORROOT_GUARD = new InjectionToken<void>(
   typeof ngDevMode === 'undefined' || ngDevMode ? 'router duplicate forRoot guard' : '',
 );
 
@@ -191,7 +191,7 @@ export class RouterModule {
  * For internal use by `RouterModule` only. Note that this differs from `withInMemoryRouterScroller`
  * because it reads from the `ExtraOptions` which should not be used in the standalone world.
  */
-export function provideRouterScroller(): Provider {
+function provideRouterScroller(): Provider {
   return {
     provide: ROUTER_SCROLLER,
     useFactory: () => {
@@ -217,7 +217,7 @@ function providePathLocationStrategy(): Provider {
   return {provide: LocationStrategy, useClass: PathLocationStrategy};
 }
 
-export function provideForRootGuard(): any {
+function provideForRootGuard(): any {
   const router = inject(Router, {optional: true, skipSelf: true});
 
   if (router) {

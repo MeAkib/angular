@@ -547,7 +547,7 @@ export class AnimationTimelineBuilderVisitor implements AstVisitor {
   }
 }
 
-export declare type StyleAtTime = {
+declare type StyleAtTime = {
   time: number;
   value: string | number;
 };

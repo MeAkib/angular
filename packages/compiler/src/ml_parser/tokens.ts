@@ -88,7 +88,7 @@ export type InterpolatedTextToken = TextToken | InterpolationToken | EncodedEnti
 export type InterpolatedAttributeToken =
   AttributeValueTextToken | AttributeValueInterpolationToken | EncodedEntityToken;
 
-export interface TokenBase {
+interface TokenBase {
   type: TokenType;
   parts: string[];
   sourceSpan: ParseSourceSpan;
@@ -99,12 +99,12 @@ export interface TagOpenStartToken extends TokenBase {
   parts: [prefix: string, name: string];
 }
 
-export interface TagOpenEndToken extends TokenBase {
+interface TagOpenEndToken extends TokenBase {
   type: TokenType.TAG_OPEN_END;
   parts: [];
 }
 
-export interface TagOpenEndVoidToken extends TokenBase {
+interface TagOpenEndVoidToken extends TokenBase {
   type: TokenType.TAG_OPEN_END_VOID;
   parts: [];
 }
@@ -131,7 +131,7 @@ export interface InterpolationToken extends TokenBase {
     | [startMarker: string, expression: string];
 }
 
-export interface EncodedEntityToken extends TokenBase {
+interface EncodedEntityToken extends TokenBase {
   type: TokenType.ENCODED_ENTITY;
   parts: [decoded: string, encoded: string];
 }
@@ -141,7 +141,7 @@ export interface CommentStartToken extends TokenBase {
   parts: [];
 }
 
-export interface CommentEndToken extends TokenBase {
+interface CommentEndToken extends TokenBase {
   type: TokenType.COMMENT_END;
   parts: [];
 }
@@ -156,7 +156,7 @@ export interface CdataStartToken extends TokenBase {
   parts: [];
 }
 
-export interface CdataEndToken extends TokenBase {
+interface CdataEndToken extends TokenBase {
   type: TokenType.CDATA_END;
   parts: [];
 }
@@ -183,7 +183,7 @@ export interface AttributeValueInterpolationToken extends TokenBase {
     | [startMarker: string, expression: string];
 }
 
-export interface DocTypeToken extends TokenBase {
+interface DocTypeToken extends TokenBase {
   type: TokenType.DOC_TYPE;
   parts: [content: string];
 }
@@ -208,7 +208,7 @@ export interface ExpansionCaseExpressionEndToken extends TokenBase {
   parts: [];
 }
 
-export interface ExpansionFormEndToken extends TokenBase {
+interface ExpansionFormEndToken extends TokenBase {
   type: TokenType.EXPANSION_FORM_END;
   parts: [];
 }
@@ -228,7 +228,7 @@ export interface BlockOpenStartToken extends TokenBase {
   parts: [name: string];
 }
 
-export interface BlockOpenEndToken extends TokenBase {
+interface BlockOpenEndToken extends TokenBase {
   type: TokenType.BLOCK_OPEN_END;
   parts: [];
 }
@@ -263,7 +263,7 @@ export interface IncompleteLetToken extends TokenBase {
   parts: [name: string];
 }
 
-export interface ProcessingInstructionToken extends TokenBase {
+interface ProcessingInstructionToken extends TokenBase {
   type: TokenType.PROCESSING_INSTRUCTION;
   parts: [content: string];
 }

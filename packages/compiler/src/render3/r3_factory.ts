@@ -15,7 +15,7 @@ import {R3CompiledExpression, R3Reference, tsIgnoreComment, typeWithParameters} 
 /**
  * Metadata required by the factory generator to generate a `factory` function for a type.
  */
-export interface R3ConstructorFactoryMetadata {
+interface R3ConstructorFactoryMetadata {
   /**
    * String name of the type being generated (used to name the factory function).
    */
@@ -50,13 +50,13 @@ export enum R3FactoryDelegateType {
   Function = 1,
 }
 
-export interface R3DelegatedFnOrClassMetadata extends R3ConstructorFactoryMetadata {
+interface R3DelegatedFnOrClassMetadata extends R3ConstructorFactoryMetadata {
   delegate: o.Expression;
   delegateType: R3FactoryDelegateType;
   delegateDeps: R3DependencyMetadata[];
 }
 
-export interface R3ExpressionFactoryMetadata extends R3ConstructorFactoryMetadata {
+interface R3ExpressionFactoryMetadata extends R3ConstructorFactoryMetadata {
   expression: o.Expression;
 }
 
@@ -317,15 +317,11 @@ function createCtorDepType(dep: R3DependencyMetadata): o.LiteralMapExpr | null {
   return entries.length > 0 ? o.literalMap(entries) : null;
 }
 
-export function isDelegatedFactoryMetadata(
-  meta: R3FactoryMetadata,
-): meta is R3DelegatedFnOrClassMetadata {
+function isDelegatedFactoryMetadata(meta: R3FactoryMetadata): meta is R3DelegatedFnOrClassMetadata {
   return (meta as R3DelegatedFnOrClassMetadata).delegateType !== undefined;
 }
 
-export function isExpressionFactoryMetadata(
-  meta: R3FactoryMetadata,
-): meta is R3ExpressionFactoryMetadata {
+function isExpressionFactoryMetadata(meta: R3FactoryMetadata): meta is R3ExpressionFactoryMetadata {
   return (meta as R3ExpressionFactoryMetadata).expression !== undefined;
 }
 

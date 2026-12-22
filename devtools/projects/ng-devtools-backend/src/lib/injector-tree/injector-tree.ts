@@ -36,7 +36,7 @@ const INTERNAL_TOKENS = [
   'Injector',
 ];
 
-export const injectorToId = new WeakMap<Injector | HTMLElement, string>();
+const injectorToId = new WeakMap<Injector | HTMLElement, string>();
 export const nodeInjectorToResolutionPath = new WeakMap<HTMLElement, SerializedInjector[]>();
 export const idToInjector = new Map<string, WeakRef<Injector>>();
 const injectorFinalizer = new FinalizationRegistry<string>((id) => {
@@ -44,7 +44,7 @@ const injectorFinalizer = new FinalizationRegistry<string>((id) => {
 });
 let injectorId = 0;
 
-export function getInjectorId() {
+function getInjectorId() {
   return `${injectorId++}`;
 }
 

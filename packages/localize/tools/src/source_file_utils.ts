@@ -305,9 +305,7 @@ export function unwrapStringLiteralArray(
  * @param call the call expression to unwrap
  * @returns the  call expression
  */
-export function unwrapLazyLoadHelperCall(
-  call: NodePath<t.CallExpression>,
-): NodePath<t.CallExpression> {
+function unwrapLazyLoadHelperCall(call: NodePath<t.CallExpression>): NodePath<t.CallExpression> {
   const callee = call.get('callee');
   if (!callee.isIdentifier()) {
     throw new BabelParseError(

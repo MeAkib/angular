@@ -15,7 +15,7 @@ import {getComponentDef, getDirectiveDef, getPipeDef, getNgModuleDef} from '../d
 import type {ComponentType, DirectiveType, PipeType} from '../interfaces/definition';
 import {stringifyForError} from '../util/stringify_utils';
 
-export function isForeignComponent(value: any): value is ForeignComponent {
+function isForeignComponent(value: any): value is ForeignComponent {
   return typeof value === 'object' && value !== null && RENDER in value;
 }
 

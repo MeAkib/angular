@@ -35,7 +35,7 @@ export class PartialServiceLinkerVersion1<TExpression> implements PartialLinker<
 /**
  * Derives the `R3ServiceMetadata` structure from the AST object.
  */
-export function toR3ServiceMeta<TExpression>(
+function toR3ServiceMeta<TExpression>(
   metaObj: AstObject<R3DeclareServiceMetadata, TExpression>,
 ): R3ServiceMetadata {
   const typeExpr = metaObj.getValue('type');

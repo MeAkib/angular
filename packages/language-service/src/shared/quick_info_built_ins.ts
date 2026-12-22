@@ -27,7 +27,7 @@ import {getTextSpanOfNode, isWithin, TextSpan, toTextSpan} from './template_util
 
 export type BuiltInQuickInfoKind = 'block' | 'trigger' | 'keyword' | 'method' | 'template';
 
-export interface BuiltInDocInfo {
+interface BuiltInDocInfo {
   docString: string;
   links: string[];
   kind: BuiltInQuickInfoKind;

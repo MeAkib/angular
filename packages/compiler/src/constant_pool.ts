@@ -233,7 +233,7 @@ export class ConstantPool {
   }
 }
 
-export interface ExpressionKeyFn {
+interface ExpressionKeyFn {
   keyOf(expr: o.Expression): string;
 }
 

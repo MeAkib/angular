@@ -20,7 +20,7 @@ const defaultFormatOptions: ts.FormatCodeSettings = {};
 
 // A code action resolve data might either metadata for a refactor action
 // from `onCodeAction` and `getApplicableEdits`, or is a code fix from Angular.
-export type CodeActionResolveData =
+type CodeActionResolveData =
   | {
       refactor?: undefined;
       fixId?: string;
@@ -200,7 +200,7 @@ export async function onCodeActionResolve(
  * Now the client can only resolve the `edit` property.
  * https://github.com/microsoft/vscode-languageserver-node/blob/f97bb73dbfb920af4bc8c13ecdcdc16359cdeda6/client/src/common/codeAction.ts#L45
  */
-export function getCodeFixesAll(
+function getCodeFixesAll(
   codeActions: readonly ts.CodeFixAction[],
   document: lsp.TextDocumentIdentifier,
 ): lsp.CodeAction[] {

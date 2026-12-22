@@ -39,7 +39,7 @@ export function isReferenceEqual(a: SemanticReference, b: SemanticReference): bo
   return a.importPath === b.importPath;
 }
 
-export function referenceEquality<T>(a: T, b: T): boolean {
+function referenceEquality<T>(a: T, b: T): boolean {
   return a === b;
 }
 

@@ -116,7 +116,7 @@ import {findTypeCheckBlock, getSourceMapping, TypeCheckSourceResolver} from './t
 import {SymbolBoundTarget, SymbolBuilder, SymbolDirectiveMeta} from './template_symbol_builder';
 import {TCB_FUNCTION_PREFIX} from './type_check_file';
 
-export class TypeCheckableDirectiveMetaAdapter implements SymbolDirectiveMeta {
+class TypeCheckableDirectiveMetaAdapter implements SymbolDirectiveMeta {
   constructor(
     private meta: TypeCheckableDirectiveMeta,
     private componentScopeReader: ComponentScopeReader,
@@ -169,7 +169,7 @@ export class TypeCheckableDirectiveMetaAdapter implements SymbolDirectiveMeta {
   }
 }
 
-export class BoundTargetAdapter implements SymbolBoundTarget {
+class BoundTargetAdapter implements SymbolBoundTarget {
   constructor(
     private delegate: BoundTarget<TypeCheckableDirectiveMeta>,
     private componentScopeReader: ComponentScopeReader,

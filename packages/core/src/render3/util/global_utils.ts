@@ -66,7 +66,7 @@ import {ControlFlowBlock} from './control_flow_types';
  * This value reflects the property on the window where the dev
  * tools are patched (window.ng).
  * */
-export const GLOBAL_PUBLISH_EXPANDO_KEY = 'ng';
+const GLOBAL_PUBLISH_EXPANDO_KEY = 'ng';
 
 // Typing for externally published global util functions
 interface NonCoreGlobalUtils {

@@ -95,7 +95,7 @@ export function patchPrototype(prototype: any, fnNames: string[]) {
   }
 }
 
-export function isPropertyWritable(propertyDesc: any) {
+function isPropertyWritable(propertyDesc: any) {
   if (!propertyDesc) {
     return true;
   }
@@ -107,7 +107,7 @@ export function isPropertyWritable(propertyDesc: any) {
   return !(typeof propertyDesc.get === 'function' && typeof propertyDesc.set === 'undefined');
 }
 
-export const isWebWorker: boolean =
+const isWebWorker: boolean =
   typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
 
 // Make sure to access `process` through `_global` so that WebPack does not accidentally browserify
@@ -391,7 +391,7 @@ export function patchClass(className: string) {
   }
 }
 
-export function copySymbolProperties(src: any, dest: any) {
+function copySymbolProperties(src: any, dest: any) {
   if (typeof (Object as any).getOwnPropertySymbols !== 'function') {
     return;
   }

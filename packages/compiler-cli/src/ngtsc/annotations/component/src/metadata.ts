@@ -44,7 +44,7 @@ import {HostBindingNodes} from '../../directive';
  * The `keyof R3ComponentMetadata &` condition ensures that only fields of `R3ComponentMetadata` can
  * be included here.
  */
-export type ComponentMetadataResolvedFields = SubsetOfKeys<
+type ComponentMetadataResolvedFields = SubsetOfKeys<
   R3ComponentMetadata<R3TemplateDependencyMetadata>,
   'declarations' | 'declarationListEmitMode' | 'defer' | 'hasDirectiveDependencies'
 >;

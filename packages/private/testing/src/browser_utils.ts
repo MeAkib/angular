@@ -115,7 +115,7 @@ export function getContent(node: Node): Node {
   }
 }
 
-export function templateAwareRoot(el: Node): any {
+function templateAwareRoot(el: Node): any {
   return getDOM().isElementNode(el) && el.nodeName === 'TEMPLATE' ? getContent(el) : el;
 }
 

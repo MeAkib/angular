@@ -211,7 +211,7 @@ export interface ViewEffectNode extends EffectNode {
   view: LView;
 }
 
-export interface RootEffectNode extends EffectNode {
+interface RootEffectNode extends EffectNode {
   scheduler: EffectScheduler;
 }
 

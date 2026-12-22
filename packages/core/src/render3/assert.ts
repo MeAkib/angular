@@ -138,7 +138,7 @@ export function assertIndexInExpandoRange(lView: LView, index: number) {
   assertBetween(tView.expandoStartIndex, lView.length, index);
 }
 
-export function assertBetween(lower: number, upper: number, index: number) {
+function assertBetween(lower: number, upper: number, index: number) {
   if (!(lower <= index && index < upper)) {
     throwError(`Index out of range (expecting ${lower} <= ${index} < ${upper})`);
   }

@@ -97,13 +97,13 @@ export interface ProviderConfiguredEvent {
   providerRecord: ProviderRecord;
 }
 
-export interface EffectCreatedEvent {
+interface EffectCreatedEvent {
   type: InjectorProfilerEventType.EffectCreated;
   context: InjectorProfilerContext;
   effect: EffectRefImpl;
 }
 
-export interface AfterRenderEffectPhaseCreatedEvent {
+interface AfterRenderEffectPhaseCreatedEvent {
   type: InjectorProfilerEventType.AfterRenderEffectPhaseCreated;
   context: InjectorProfilerContext;
   effectPhase: AfterRenderPhaseEffectNode;

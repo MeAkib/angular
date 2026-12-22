@@ -63,7 +63,7 @@ export function onViewportWrapper(
  *   A negative value means that the trigger is inside the block's placeholder, while an undefined
  *   value means that the trigger is in the same LView as the deferred block.
  */
-export function getTriggerLView(
+function getTriggerLView(
   deferredHostLView: LView,
   deferredTNode: TNode,
   walkUpTimes: number | undefined | null,

@@ -53,10 +53,7 @@ export function collectLegacyAnimationNames(
   }
 }
 
-export function isLegacyAngularAnimationsReference(
-  reference: Reference,
-  symbolName: string,
-): boolean {
+function isLegacyAngularAnimationsReference(reference: Reference, symbolName: string): boolean {
   return (
     reference.ownedByModuleGuess === '@angular/animations' && reference.debugName === symbolName
   );

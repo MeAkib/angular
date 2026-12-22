@@ -8,7 +8,7 @@
 
 import * as o from './output_ast';
 
-export type MapEntry = {
+type MapEntry = {
   key: string;
   quoted: boolean;
   value: o.Expression;

@@ -1689,7 +1689,7 @@ class EscapedCharacterCursor extends PlainCharacterCursor {
   }
 }
 
-export class CursorError extends Error {
+class CursorError extends Error {
   constructor(
     public msg: string,
     public cursor: CharacterCursor,

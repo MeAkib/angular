@@ -16,7 +16,7 @@ import {stringifyAndEscape} from './comm-utils';
  * '1.3' is the standard, stable protocol version supporting the Runtime and Debugger
  * domains across all modern Chromium browsers.
  */
-export const CDP_PROTOCOL_VERSION = '1.3';
+const CDP_PROTOCOL_VERSION = '1.3';
 
 interface ActiveBreakpointEntry {
   position: SignalNodePosition;

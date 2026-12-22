@@ -182,7 +182,7 @@ export interface IterableDifferFactory {
   create<V>(trackByFn?: TrackByFunction<V>): IterableDiffer<V>;
 }
 
-export function defaultIterableDiffersFactory() {
+function defaultIterableDiffersFactory() {
   return new IterableDiffers([new DefaultIterableDifferFactory()]);
 }
 
@@ -259,6 +259,6 @@ export class IterableDiffers {
   }
 }
 
-export function getTypeNameForDebugging(type: any): string {
+function getTypeNameForDebugging(type: any): string {
   return type['name'] || typeof type;
 }

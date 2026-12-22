@@ -276,7 +276,7 @@ function stringifyInvalidStylePropValue(value: unknown): string {
  * @param value bound value from application
  * @param isClassBased `true` if `class` change (`false` if `style`)
  */
-export function checkStylingMap(
+function checkStylingMap(
   keyValueArraySet: (keyValueArray: KeyValueArray<any>, key: string, value: any) => void,
   stringParser: (styleKeyValueArray: KeyValueArray<any>, text: string) => void,
   value: any | NO_CHANGE,

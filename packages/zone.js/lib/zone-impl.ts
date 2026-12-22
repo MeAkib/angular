@@ -783,7 +783,7 @@ export declare interface EventTask extends Task {
   type: 'eventTask';
 }
 
-export type AmbientZone = Zone;
+type AmbientZone = Zone;
 
 const global = globalThis as any;
 

@@ -47,7 +47,7 @@ function findClosestPrecedingNode(
   return bestNode;
 }
 
-export interface MappedLocation {
+interface MappedLocation {
   templateUrl: string;
   span: {start: number; end: number};
 }
@@ -92,7 +92,7 @@ function findNodeAt(sourceFile: ts.SourceFile, position: number): ts.Node | unde
  * If the position could not be translated, `null` is returned to indicate that it
  * should not be reported at all.
  */
-export function translatePosition(
+function translatePosition(
   position: Position,
   tcbCode: string,
   tcbSf: ts.SourceFile,

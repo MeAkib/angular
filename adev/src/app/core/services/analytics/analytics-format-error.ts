@@ -24,7 +24,7 @@ export function formatErrorEventForAnalytics(event: ErrorEvent): string {
  * Formats an `Error` to a human-readable string that can be sent
  * to Google Analytics.
  */
-export function formatErrorForAnalytics(error: Error): string {
+function formatErrorForAnalytics(error: Error): string {
   let stack = '<no-stack>';
 
   if (error.stack) {

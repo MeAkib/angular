@@ -329,7 +329,7 @@ export function cancelAnimationsIfRunning(element: HTMLElement, renderer: Render
 /**
  * Checks if a given element contains the classes is a provided list
  */
-export function elementHasClassList(element: HTMLElement, classList: string[]): boolean {
+function elementHasClassList(element: HTMLElement, classList: string[]): boolean {
   for (const className of classList) {
     if (element.classList.contains(className)) return true;
   }

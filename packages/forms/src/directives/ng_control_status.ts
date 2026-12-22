@@ -71,7 +71,7 @@ export class AbstractControlStatus {
   }
 }
 
-export const ngControlStatusHost = {
+const ngControlStatusHost = {
   '[class.ng-untouched]': 'isUntouched',
   '[class.ng-touched]': 'isTouched',
   '[class.ng-pristine]': 'isPristine',

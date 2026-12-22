@@ -15,13 +15,13 @@ export interface ArbJsonObject extends Record<MessageId, ɵSourceMessage | ArbMe
   '@@locale': string;
 }
 
-export interface ArbMetadata {
+interface ArbMetadata {
   type?: 'text' | 'image' | 'css';
   description?: string;
   ['x-locations']?: ArbLocation[];
 }
 
-export interface ArbLocation {
+interface ArbLocation {
   start: {line: number; column: number};
   end: {line: number; column: number};
   file: string;

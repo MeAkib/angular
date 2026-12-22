@@ -55,7 +55,7 @@ export interface DomAttributeCompletion {
 /**
  * Completion of a DOM property of an element that's distinct from an HTML attribute.
  */
-export interface DomPropertyCompletion {
+interface DomPropertyCompletion {
   kind: AttributeCompletionKind.DomProperty;
 
   /**

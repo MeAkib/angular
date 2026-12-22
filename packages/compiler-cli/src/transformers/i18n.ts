@@ -12,7 +12,7 @@ import ts from 'typescript';
 
 import {CompilerOptions} from './api';
 
-export function i18nGetExtension(formatName: string): string {
+function i18nGetExtension(formatName: string): string {
   const format = formatName.toLowerCase();
 
   switch (format) {
@@ -47,7 +47,7 @@ export function i18nExtract(
   return [dstPath];
 }
 
-export function i18nSerialize(
+function i18nSerialize(
   bundle: MessageBundle,
   formatName: string,
   options: CompilerOptions,

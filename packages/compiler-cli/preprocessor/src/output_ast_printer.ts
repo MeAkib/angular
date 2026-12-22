@@ -32,7 +32,7 @@ function isTypeScriptSourcePath(filePath: string): boolean {
 }
 
 /** A location in a source file that some printed text originates from. */
-export interface PrintedMapping {
+interface PrintedMapping {
   /** Offset within the printed text. */
   offset: number;
   /** URL of the source file, as recorded on the output AST's `ParseSourceSpan`. */

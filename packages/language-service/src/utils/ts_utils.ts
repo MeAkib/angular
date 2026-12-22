@@ -350,7 +350,7 @@ export function standaloneTraitOrNgModule(
  * When the component is exported by default, the `symbolName` is `default`, and the `declarationName`
  * should be used as the import name.
  */
-export function updateImportsForTypescriptFile(
+function updateImportsForTypescriptFile(
   file: ts.SourceFile,
   symbolName: string,
   declarationName: string,
@@ -440,7 +440,7 @@ export function shouldUseSingleQuotes(
  * Updates a given Angular trait, such as an NgModule or standalone Component, by adding
  * `importName` to the list of imports on the decorator arguments.
  */
-export function updateImportsForAngularTrait(
+function updateImportsForAngularTrait(
   checker: TemplateTypeChecker,
   trait: ts.ClassDeclaration,
   importName: string,
@@ -563,7 +563,7 @@ export function updateImportsForAngularTrait(
 /**
  * Return whether a given Angular decorator specifies `standalone: true`.
  */
-export function isStandaloneDecorator(decorator: ts.Decorator): boolean | null {
+function isStandaloneDecorator(decorator: ts.Decorator): boolean | null {
   const decoratorProps = findFirstMatchingNode(decorator, {filter: ts.isObjectLiteralExpression});
   if (decoratorProps === null) {
     return null;

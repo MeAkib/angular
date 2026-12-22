@@ -34,7 +34,7 @@ import {
 } from './zoneless_scheduling';
 
 @Service()
-export class NgZoneChangeDetectionScheduler implements OnDestroy {
+class NgZoneChangeDetectionScheduler implements OnDestroy {
   private readonly zone = inject(NgZone);
   private readonly changeDetectionScheduler = inject(ChangeDetectionScheduler);
   private readonly applicationRef = inject(ApplicationRef);
@@ -221,7 +221,7 @@ export interface NgZoneOptions {
 // Transforms a set of `BootstrapOptions` (supported by the NgModule-based bootstrap APIs) ->
 // `NgZoneOptions` that are recognized by the NgZone constructor. Passing no options will result in
 // a set of default options returned.
-export function getNgZoneOptions(options?: NgZoneOptions): InternalNgZoneOptions {
+function getNgZoneOptions(options?: NgZoneOptions): InternalNgZoneOptions {
   return {
     enableLongStackTrace: typeof ngDevMode === 'undefined' ? false : !!ngDevMode,
     shouldCoalesceEventChangeDetection: options?.eventCoalescing ?? false,
@@ -230,7 +230,7 @@ export function getNgZoneOptions(options?: NgZoneOptions): InternalNgZoneOptions
 }
 
 @Service()
-export class ZoneStablePendingTask {
+class ZoneStablePendingTask {
   private readonly subscription = new Subscription();
   private initialized = false;
   private readonly zone = inject(NgZone);

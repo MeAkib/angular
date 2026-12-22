@@ -29,11 +29,9 @@ export interface DiGraph {
  * A serialized representation of an Angular injector.
  */
 export type SerializedInjector =
-  | ElementSerializedInjector
-  | EnvironmentSerializedInjector
-  | NullSerializedInjector;
+  ElementSerializedInjector | EnvironmentSerializedInjector | NullSerializedInjector;
 
-export interface ElementSerializedInjector {
+interface ElementSerializedInjector {
   name: string;
   type: 'element';
   providers: SerializedProvider[];
@@ -43,14 +41,14 @@ export interface ElementSerializedInjector {
   hostElement: HTMLElement;
 }
 
-export interface EnvironmentSerializedInjector {
+interface EnvironmentSerializedInjector {
   name: string;
   type: 'environment';
   providers: SerializedProvider[];
   children: SerializedInjector[];
 }
 
-export interface NullSerializedInjector {
+interface NullSerializedInjector {
   name: string;
   type: 'null';
   providers: SerializedProvider[];
@@ -60,7 +58,7 @@ export interface NullSerializedInjector {
 /**
  * A serialized representation of a DI provider.
  */
-export interface SerializedProvider {
+interface SerializedProvider {
   token: any;
   value: unknown;
 }
