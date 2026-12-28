@@ -3,7 +3,6 @@
     "main": [
       "AFTER_RENDER_SEQUENCES_TO_ADD",
       "ANIMATIONS",
-      "APPLICATION_IS_STABLE_TIMEOUT",
       "APP_BASE_HREF",
       "APP_BOOTSTRAP_LISTENER",
       "APP_ID",
@@ -283,7 +282,6 @@
       "SIGNAL_NODE",
       "SIMPLE_CHANGES_STORE",
       "SLOW_ELEMENTS_SENTINEL",
-      "STABILITY_WARNING_THRESHOLD",
       "SVG_NAMESPACE",
       "SafeSubscriber",
       "SafeValueImpl",

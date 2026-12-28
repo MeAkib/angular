@@ -13,8 +13,6 @@ import {ApplicationRef} from './application_ref';
 import {APPLICATION_IS_STABLE_TIMEOUT} from '../hydration/api';
 import {DEBUG_TASK_TRACKER, DebugTaskTracker} from './stability_debug';
 
-const STABILITY_WARNING_THRESHOLD = APPLICATION_IS_STABLE_TIMEOUT - 1_000;
-
 class DebugTaskTrackerImpl implements DebugTaskTracker {
   readonly openTasks = new Map<number, Error>();
 
@@ -53,6 +51,8 @@ class DebugTaskTrackerImpl implements DebugTaskTracker {
  * @publicApi 21.1
  */
 export function provideStabilityDebugging(): EnvironmentProviders {
+  // Not a top-level constant: the bundler would keep that in apps that never call this function.
+  const warningThreshold = APPLICATION_IS_STABLE_TIMEOUT - 1_000;
   const taskTracker = new DebugTaskTrackerImpl();
   const {openTasks} = taskTracker;
   return makeEnvironmentProviders([
@@ -82,7 +82,7 @@ export function provideStabilityDebugging(): EnvironmentProviders {
       ngZone.runOutsideAngular(() => {
         const timeoutId = setTimeout(() => {
           console.debug(
-            `---- Application did not stabilize within ${STABILITY_WARNING_THRESHOLD / 1000} seconds ----`,
+            `---- Application did not stabilize within ${warningThreshold / 1000} seconds ----`,
           );
           if (typeof Zone !== 'undefined' && !_taskTrackingZone) {
             console.info(
@@ -102,7 +102,7 @@ export function provideStabilityDebugging(): EnvironmentProviders {
             console.debug(error.stack);
           }
           console.groupEnd();
-        }, STABILITY_WARNING_THRESHOLD);
+        }, warningThreshold);
 
         applicationRef.whenStable().then(() => {
           clearTimeout(timeoutId);
