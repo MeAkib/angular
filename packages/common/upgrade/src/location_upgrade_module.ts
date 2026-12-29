@@ -37,7 +37,7 @@ export interface LocationUpgradeConfig {
    */
   hashPrefix?: string;
   /**
-   * Configures the URL codec for encoding and decoding URLs. Default is the `AngularJSCodec`
+   * Configures the URL codec for encoding and decoding URLs. Default is the `AngularJSUrlCodec`
    */
   urlCodec?: typeof UrlCodec;
   /**

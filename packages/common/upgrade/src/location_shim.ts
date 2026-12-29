@@ -547,7 +547,7 @@ export class $locationShim {
   }
 
   /**
-   * Retrieves the protocol of the current URL.
+   * Retrieves the host of the current URL.
    *
    * In contrast to the non-AngularJS version `location.host` which returns `hostname:port`, this
    * returns the `hostname` portion only.
