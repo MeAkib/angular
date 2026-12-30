@@ -102,7 +102,7 @@ export async function addRenderableCodeToc<T extends DocEntry & HasModuleName>(
   );
 
   if (isDecoratorEntry(entry)) {
-    // Shiki requires a keyword for correct formating of Decorators
+    // Shiki requires a keyword for correct formatting of Decorators
     // We use an interface and then replace it with a '@'
     codeWithSyntaxHighlighting = replaceKeywordFromShikiHtml(
       'class|function',
