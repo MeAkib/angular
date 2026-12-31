@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>hydrate on idle(&lt;timeout&gt;) loses its timeout in a nested block</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <script>
+      // Stands in for requestIdleCallback on a busy page and records the options of each call:
+      // a call without a timeout runs after 2 seconds, a call with a timeout runs when the timeout is over.
+      window.pageStart = Date.now();
+      window.idleCalls = [];
+      window.requestIdleCallback = (callback, options) => {
+        window.idleCalls.push(options ? JSON.stringify(options) : 'no options');
+        const delay = options && options.timeout ? options.timeout : 2000;
+        return setTimeout(() => callback({ didTimeout: true, timeRemaining: () => 0 }), delay);
+      };
+      window.cancelIdleCallback = (id) => clearTimeout(id);
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>
