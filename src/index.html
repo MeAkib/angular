@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>&lt;textarea&gt; shows &lt;!--ngetn--&gt; until the app hydrates</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  </head>
+  <body>
+    <app-root></app-root>
+    <script>
+      // Runs before the Angular bundle: records what the field contains in the server-rendered page.
+      window.valueBeforeHydration = document.querySelector('textarea')?.value;
+    </script>
+  </body>
+</html>
