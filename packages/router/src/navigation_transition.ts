@@ -142,7 +142,7 @@ export interface UrlCreationOptions {
    *    constructor(private router: Router, private route: ActivatedRoute) {}
    *
    *    go() {
-   *      router.navigate(['../list'], { relativeTo: this.route });
+   *      this.router.navigate(['../list'], { relativeTo: this.route });
    *    }
    *  }
    * ```

@@ -200,8 +200,8 @@ export interface InMemoryScrollingOptions {
    *   constructor() {
    *    this.router.events.pipe(filter((event: Event): event is Scroll => event instanceof Scroll)
    *     ).subscribe(e => {
-   *       fetch('http://example.com/movies.json').then(response => {
-   *         this.movieData.set(response.json());
+   *       fetch('http://example.com/movies.json').then(async response => {
+   *         this.movieData.set(await response.json());
    *
    *         if (e.position) {
    *           this.viewportScroller.scrollToPosition(e.position);

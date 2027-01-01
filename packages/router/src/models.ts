@@ -949,7 +949,7 @@ export interface LoadedRouterConfig {
  * ```ts
  * class UserToken {}
  * class Permissions {
- *   canActivate(): boolean {
+ *   canActivate(user: UserToken, id: string): boolean {
  *     return true;
  *   }
  * }
@@ -1176,7 +1176,7 @@ export type CanActivateChildFn = (
  *     currentState: RouterStateSnapshot,
  *     nextState: RouterStateSnapshot
  *   ): MaybeAsync<GuardResult> {
- *     return this.permissions.canDeactivate(this.currentUser, route.params.id);
+ *     return this.permissions.canDeactivate(this.currentUser, currentRoute.params.id);
  *   }
  * }
  *
@@ -1435,7 +1435,7 @@ export type PartialMatchRouteSnapshot = Pick<
  *  children: [
  *   {
  *     path: 'child',
- *     guards: [ChildGuard],
+ *     canActivate: [ChildGuard],
  *     component: ChildComponent,
  *     resolve: {childData: ChildDataResolver}
  *    }

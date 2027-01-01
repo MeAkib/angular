@@ -45,7 +45,7 @@ import {Tree, TreeNode} from './utils/tree';
  *     const state: RouterState = router.routerState;
  *     const root: ActivatedRoute = state.root;
  *     const child = root.firstChild;
- *     const id: Observable<string> = child.params.map(p => p.id);
+ *     const id: Observable<string> = child.params.pipe(map(p => p.id));
  *     //...
  *   }
  * }
@@ -543,7 +543,7 @@ export class ActivatedRouteSnapshot {
  *     const snapshot: RouterStateSnapshot = state.snapshot;
  *     const root: ActivatedRouteSnapshot = snapshot.root;
  *     const child = root.firstChild;
- *     const id: Observable<string> = child.params.map(p => p.id);
+ *     const id: string = child.params.id;
  *     //...
  *   }
  * }
