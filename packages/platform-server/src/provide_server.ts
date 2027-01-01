@@ -21,9 +21,8 @@ import {PLATFORM_SERVER_PROVIDERS} from './server';
  *
  * Basic example of how you can add server support to your application:
  * ```ts
- * bootstrapApplication(AppComponent, {
- *   providers: [provideServerRendering()]
- * });
+ * const bootstrap = (context: BootstrapContext) =>
+ *   bootstrapApplication(AppComponent, {providers: [provideServerRendering()]}, context);
  * ```
  *
  * @publicApi
