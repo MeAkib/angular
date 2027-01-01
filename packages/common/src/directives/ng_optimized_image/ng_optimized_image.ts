@@ -336,7 +336,8 @@ export class NgOptimizedImage implements OnInit, OnChanges {
 
   /**
    * The desired decoding behavior for the image. Defaults to `auto`
-   * if not explicitly set, matching native browser behavior.
+   * if not explicitly set, matching native browser behavior. Images
+   * marked as `priority` are always decoded with `sync`.
    *
    * Use `async` to decode the image off the main thread (non-blocking),
    * `sync` for immediate decoding (blocking), or `auto` to let the

@@ -27,7 +27,7 @@ registerLocaleData(localeFr);
     <!--output '9:43 AM'-->
     <p>The time is {{ today | date: 'shortTime' }}</p>
 
-    <!--output 'Monday, June 15, 2015 at 9:03:01 AM GMT+01:00' -->
+    <!--output 'Monday, June 15, 2015, 9:03:01 AM GMT+01:00' -->
     <p>The full date/time is {{ today | date: 'full' }}</p>
 
     <!--output 'Lundi 15 Juin 2015 à 09:03:01 GMT+01:00'-->
