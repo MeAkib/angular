@@ -44,7 +44,7 @@ export declare type AnimateTimings = {
    * or one of the following constants:
    * - `ease-in`
    * - `ease-out`
-   * - `ease-in-and-out`
+   * - `ease-in-out`
    */
   easing: string | null;
 };
@@ -674,7 +674,7 @@ export function trigger(name: string, definitions: AnimationMetadata[]): Animati
  * that returns a collection of CSS style entries to be applied to the parent animation.
  * When null, uses the styles from the destination state.
  * This is useful when describing an animation step that will complete an animation;
- * see "Animating to the final state" in `transitions()`.
+ * see "Animating to the final state" in `transition()`.
  * @returns An object that encapsulates the animation step.
  *
  * @usageNotes
@@ -1401,13 +1401,13 @@ export function query(
  *       stagger(100, [
  *         animate('0.5s', style({ opacity: 0 }))
  *       ])
- *     ]),
+ *     ], { optional: true }),
  *     query(':enter', [
  *       style({ opacity: 0 }),
  *       stagger(100, [
  *         animate('0.5s', style({ opacity: 1 }))
  *       ])
- *     ])
+ *     ], { optional: true })
  *   ])
  * ])
  * ```
