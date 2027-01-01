@@ -143,10 +143,10 @@ action: async (field) => {
   const result = await registerUser(field().value());
   if (result.ok) return;
 
-  return result.errors.map((err: {field: string; message: string}) => ({
+  return result.errors.map((err: {field: 'name' | 'email'; message: string}) => ({
     kind: 'serverError',
     message: err.message,
-    fieldTree: field[err.field as keyof typeof field],
+    fieldTree: field[err.field],
   }));
 };
 ```

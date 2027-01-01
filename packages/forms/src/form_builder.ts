@@ -209,7 +209,7 @@ export class FormBuilder {
    * * `validators`: A synchronous validator function, or an array of validator functions.
    * * `asyncValidators`: A single async validator or array of async validator functions.
    * * `updateOn`: The event upon which the control should be updated (options: 'change' | 'blur'
-   * | submit').
+   * | 'submit').
    *
    * @usageNotes
    *
@@ -299,7 +299,7 @@ export class FormBuilder {
    * * `validators`: A synchronous validator function, or an array of validator functions.
    * * `asyncValidators`: A single async validator or array of async validator functions.
    * * `updateOn`: The event upon which the control should be updated (options: 'change' | 'blur'
-   * | submit').
+   * | 'submit').
    */
   record<T>(
     controls: {[key: string]: T},

@@ -100,7 +100,7 @@ export type ɵOptionalKeys<T> = {
  *   last: new FormControl('Drew'),
  * });
  *
- * console.log(form.value);   // {first: 'Nancy', last; 'Drew'}
+ * console.log(form.value);   // {first: 'Nancy', last: 'Drew'}
  * console.log(form.status);  // 'VALID'
  * ```
  *
@@ -382,7 +382,7 @@ export class FormGroup<
    *
    * @param controlName The control name to check for existence in the collection
    *
-   * @returns false for disabled controls, true otherwise.
+   * @returns true if the group has an enabled control with the given name, false otherwise.
    */
   contains<K extends string>(controlName: K): boolean;
   contains(this: FormGroup<{[key: string]: AbstractControl<any>}>, controlName: string): boolean;

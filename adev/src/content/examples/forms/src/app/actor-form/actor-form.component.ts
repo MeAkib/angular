@@ -38,7 +38,7 @@ export class ActorFormComponent {
   heroine(): Actor {
     // #docregion Marilyn
     const myActress = new Actor(42, 'Marilyn Monroe', 'Singing');
-    console.log('My actress is called ' + myActress.name); // "My actress is called Marilyn"
+    console.log('My actress is called ' + myActress.name); // "My actress is called Marilyn Monroe"
     // #enddocregion Marilyn
     return myActress;
   }

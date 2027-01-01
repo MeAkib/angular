@@ -63,7 +63,7 @@ export const PENDING = 'PENDING';
  * Reports that a control is disabled, meaning that the control is exempt from ancestor
  * calculations of validity or value.
  *
- * @see {@link markAsDisabled}
+ * @see {@link AbstractControl.disable}
  * @see {@link status}
  */
 export const DISABLED = 'DISABLED';
@@ -623,7 +623,7 @@ export abstract class AbstractControl<
   /**
    * Returns the function that is used to determine the validity of this control asynchronously.
    * If multiple validators have been added, this will be a single composed function.
-   * See `Validators.compose()` for additional information.
+   * See `Validators.composeAsync()` for additional information.
    */
   get asyncValidator(): AsyncValidatorFn | null {
     return this._composedAsyncValidatorFn;
@@ -1339,7 +1339,7 @@ export abstract class AbstractControl<
    * @see {@link AbstractControl.status}
    *
    * @param opts Configure options that control how the control propagates changes and
-   * emits events when marked as untouched
+   * emits events when enabled
    * * `onlySelf`: When true, mark only this control. When false or not supplied,
    * marks all direct ancestors. Default is false.
    * * `emitEvent`: When true or not supplied (the default), the `statusChanges`,
