@@ -60,7 +60,7 @@ export interface LegacyNgcOptions {
   strictInjectionParameters?: boolean;
 
   /**
-   * Whether to remove blank text nodes from compiled templates. It is `false` by default starting
+   * Whether to preserve blank text nodes in compiled templates. It is `false` by default starting
    * from Angular 6.
    */
   preserveWhitespaces?: boolean;
@@ -372,8 +372,9 @@ export interface BazelAndG3Options {
   _experimentalAllowEmitDeclarationOnly?: boolean;
 
   /**
-   * Whether to follow the Javascript optional chaining specs: returning `undefined` instead of
-   * `null` for null-safe navigation operations.
+   * Whether to use the legacy optional chaining behavior: returning `null` instead of
+   * `undefined` for null-safe navigation operations. When `false`, these operations follow the
+   * JavaScript optional chaining spec.
    *
    * Defaults to `false`.
    */
