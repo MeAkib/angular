@@ -153,7 +153,7 @@ export class FormBuilder {
    * let nnfb = new FormBuilder().nonNullable;
    * let name = nnfb.control('Alex'); // FormControl<string>
    * name.reset();
-   * console.log(name); // 'Alex'
+   * console.log(name.value); // 'Alex'
    * ```
    *
    * **Constructing non-nullable groups or arrays**
@@ -165,7 +165,7 @@ export class FormBuilder {
    * let nnfb = new FormBuilder().nonNullable;
    * let name = nnfb.group({who: 'Alex'}); // FormGroup<{who: FormControl<string>}>
    * name.reset();
-   * console.log(name); // {who: 'Alex'}
+   * console.log(name.value); // {who: 'Alex'}
    * ```
    * **Constructing *nullable* fields on groups or arrays**
    *
@@ -176,7 +176,7 @@ export class FormBuilder {
    * let nnfb = new FormBuilder().nonNullable;
    * // FormGroup<{who: FormControl<string|null>}>
    * let name = nnfb.group({who: new FormControl('Alex')});
-   * name.reset(); console.log(name); // {who: null}
+   * name.reset(); console.log(name.value); // {who: null}
    * ```
    *
    * Because the inner control is constructed explicitly by the caller, the builder has

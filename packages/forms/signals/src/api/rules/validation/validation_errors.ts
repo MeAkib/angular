@@ -625,7 +625,7 @@ export class NativeInputParseError extends BaseNgValidationError {
  * @example
  * ```ts
  * const f = form(...);
- * for (const e of form().errors()) {
+ * for (const e of f().errors()) {
  *   if (e instanceof NgValidationError) {
  *     switch(e.kind) {
  *       case 'required':

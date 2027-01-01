@@ -87,7 +87,7 @@ function _extractId(valueString: string): string {
  * ```html
  * <select [compareWith]="compareFn"  [formControl]="selectedCountriesControl">
  *    @for(country of countries; track $index) {
- *        <option[ngValue]="country">{{country.name}}</option>
+ *        <option [ngValue]="country">{{country.name}}</option>
  *    }
  * </select>
  *

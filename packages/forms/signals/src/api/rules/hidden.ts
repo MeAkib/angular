@@ -18,7 +18,7 @@ import type {LogicFn, PathKind, SchemaPath, SchemaPathRules} from '../types';
  * ```
  * @if (!email().hidden()) {
  *   <label for="email">Email</label>
- *   <input id="email" type="email" [control]="email" />
+ *   <input id="email" type="email" [formField]="email" />
  * }
  * ```
  *

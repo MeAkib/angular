@@ -148,7 +148,7 @@ export type ɵOptionalKeys<T> = {
  *
  * ```ts
  * const form = new FormGroup({
- *   password: new FormControl('')
+ *   password: new FormControl(''),
  *   passwordConfirm: new FormControl('')
  * }, { validators: passwordMatchValidator, asyncValidators: otherValidator });
  * ```
@@ -173,7 +173,7 @@ export type ɵOptionalKeys<T> = {
  * declared optional in the group's type.
  *
  * ```ts
- * const c = new FormGroup<{one?: FormControl<string>}>({
+ * const c = new FormGroup<{one?: FormControl<string|null>}>({
  *   one: new FormControl('')
  * });
  * ```
