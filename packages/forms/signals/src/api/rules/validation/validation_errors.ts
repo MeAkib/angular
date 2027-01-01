@@ -19,8 +19,8 @@ export interface ValidationErrorOptions {
 }
 
 /**
- * A type that requires the given type `T` to have a `field` property.
- * @template T The type to add a `field` to.
+ * A type that requires the given type `T` to have a `fieldTree` property.
+ * @template T The type to add a `fieldTree` to.
  *
  * @see [Validation errors](guide/forms/signals/validation#validation-errors)
  *
@@ -29,8 +29,8 @@ export interface ValidationErrorOptions {
 export type WithFieldTree<T> = T & {fieldTree: ReadonlyFieldTree<unknown>};
 
 /**
- * A type that allows the given type `T` to optionally have a `field` property.
- * @template T The type to optionally add a `field` to.
+ * A type that allows the given type `T` to optionally have a `fieldTree` property.
+ * @template T The type to optionally add a `fieldTree` to.
  *
  * @see [Validation errors](guide/forms/signals/validation#validation-errors)
  *
@@ -41,8 +41,8 @@ export type WithOptionalFieldTree<T> = Omit<T, 'fieldTree'> & {
 };
 
 /**
- * A type that ensures the given type `T` does not have a `field` property.
- * @template T The type to remove the `field` from.
+ * A type that ensures the given type `T` does not have a `fieldTree` property.
+ * @template T The type to remove the `fieldTree` from.
  *
  * @see [Validation errors](guide/forms/signals/validation#validation-errors)
  *
@@ -377,7 +377,7 @@ export declare namespace ValidationError {
    * Validation error with an associated field tree.
    *
    * This is returned from field state, e.g., catField.errors() would be of a list of errors with
-   * `field: catField` bound to state.
+   * `fieldTree: catField` bound to state.
    */
   export interface WithFieldTree extends ValidationError {
     /** The field associated with this error. */
