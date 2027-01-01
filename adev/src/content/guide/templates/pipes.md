@@ -33,7 +33,7 @@ export class ShoppingCart {
 }
 ```
 
-When Angular renders the component, it will ensure that the appropriate date format and currency are based on the locale of the user. If the user is in the United States, it would render:
+When Angular renders the component, it formats the date and the currency amount for the application's locale. With the default `en-US` locale, it would render:
 
 ```angular-html
 <main>
@@ -72,7 +72,7 @@ Angular's pipe operator uses the vertical bar character (`|`), within a template
 <p>Total: {{ amount | currency }}</p>
 ```
 
-In this example, the value of `amount` is passed into the `CurrencyPipe` where the pipe name is `currency`. It then renders the default currency for the user’s locale.
+In this example, the value of `amount` is passed into the `CurrencyPipe` where the pipe name is `currency`. It then renders the value as a currency amount, in US dollars by default.
 
 ### Combining multiple pipes in the same expression
 

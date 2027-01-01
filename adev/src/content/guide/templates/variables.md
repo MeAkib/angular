@@ -97,7 +97,7 @@ Since `@let` declarations are not hoisted, they **cannot** be accessed by parent
 The `@let` syntax is formally defined as:
 
 - The `@let` keyword.
-- Followed by one or more whitespaces, not including new lines.
+- Followed by one or more whitespaces.
 - Followed by a valid JavaScript name and zero or more whitespaces.
 - Followed by the = symbol and zero or more whitespaces.
 - Followed by an Angular expression which can be multi-line.
