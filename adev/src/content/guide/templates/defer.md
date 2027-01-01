@@ -91,7 +91,7 @@ Its dependencies are eagerly loaded (similar to `@placeholder`).
 
 The `@loading` block accepts two optional parameters to help prevent fast flickering of content that may occur when deferred dependencies are fetched quickly,:
 
-- `minimum` - the minimum amount of time that this placeholder should be shown
+- `minimum` - the minimum amount of time that the loading block should be shown
 - `after` - the amount of time to wait after loading begins before showing the loading template
 
 ```angular-html
@@ -102,7 +102,7 @@ The `@loading` block accepts two optional parameters to help prevent fast flicke
 }
 ```
 
-Both parameters are specified in time increments of milliseconds (ms) or seconds (s). In addition, the timers for both parameters begin immediately after the loading has been triggered.
+Both parameters are specified in time increments of milliseconds (ms) or seconds (s). In addition, the `minimum` timer begins when the loading block is shown, which is after the `after` delay.
 
 ### Show error state when deferred loading fails with `@error`
 
@@ -332,6 +332,8 @@ In the example below, the prefetching starts when a browser becomes idle and the
 <!-- Prefetching with a 500ms idle timeout -->
 @defer (on interaction; prefetch on idle(500)) {
   <large-cmp />
+} @placeholder {
+  <div>Large component placeholder</div>
 }
 ```
 
