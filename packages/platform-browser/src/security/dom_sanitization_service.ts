@@ -113,8 +113,9 @@ export abstract class DomSanitizer implements Sanitizer {
    * If the given value is already a `SafeValue`, this method returns the unwrapped value.
    * If the security context is HTML and the given value is a plain string, this method
    * sanitizes the string, removing any potentially unsafe content.
-   * For any other security context, this method throws an error if provided
-   * with a plain string.
+   * If the security context is URL, a plain string is sanitized as a URL. If it is STYLE, the
+   * string is returned unchanged. For the SCRIPT and RESOURCE_URL contexts, this method throws
+   * an error if provided with a plain string.
    */
   abstract sanitize(context: SecurityContext, value: SafeValue | string | null): string | null;
 

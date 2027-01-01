@@ -366,13 +366,16 @@ export async function renderModule<T>(
  *
  * const appConfig: ApplicationConfig = { providers: [...] };
  * const bootstrap = (context: BootstrapContext) =>
- *   bootstrapApplication(AppComponent, config, context);
- * const output = await renderApplication(bootstrap);
+ *   bootstrapApplication(AppComponent, appConfig, context);
+ * const output = await renderApplication(bootstrap, {
+ *   document: '<app-root></app-root>',
+ *   url: '/',
+ * });
  * ```
  *
  * @param bootstrap A method that when invoked returns a promise that returns an `ApplicationRef`
- *     instance once resolved. The method is invoked with an `Injector` instance that
- *     provides access to the platform-level dependency injection context.
+ *     instance once resolved. The method is invoked with a `BootstrapContext` that
+ *     holds the `PlatformRef` of the current render request.
  * @param options Additional configuration for the render operation:
  *  - `document` - the document of the page to render, either as an HTML string or
  *                 as a reference to the `document` instance.
