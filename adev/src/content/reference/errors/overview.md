@@ -24,7 +24,7 @@
 | `NG0503`  | [Hydration Unsupported Projection of DOM Nodes](errors/NG0503)                       |
 | `NG0504`  | [Skip hydration flag is applied to an invalid node](errors/NG0504)                   |
 | `NG0505`  | [No hydration info in server response](errors/NG0505)                                |
-| `NG0506`  | [NgZone remains unstable](errors/NG0506)                                             |
+| `NG0506`  | [Application remains unstable](errors/NG0506)                                        |
 | `NG0507`  | [HTML content was altered after SSR](errors/NG0507)                                  |
 | `NG0509`  | [Hydration Missing Node on Path](errors/NG0509)                                      |
 | `NG0512`  | [Hydration Missing Text](errors/NG0512)                                              |
