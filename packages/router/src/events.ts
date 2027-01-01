@@ -271,7 +271,7 @@ export function isRedirectingEvent(event: Event): boolean {
 
 /**
  * An event triggered when a navigation is skipped.
- * This can happen for a couple reasons including onSameUrlHandling
+ * This can happen for a couple reasons including onSameUrlNavigation
  * is set to `ignore` and the navigation URL is not different than the
  * current state.
  *
@@ -528,9 +528,9 @@ export class RouteConfigLoadEnd {
 
 /**
  * An event triggered at the start of the child-activation
- * part of the Resolve phase of routing.
+ * part of the guards phase of routing.
  * @see {@link ChildActivationEnd}
- * @see {@link ResolveStart}
+ * @see {@link GuardsCheckStart}
  *
  * @publicApi
  */
@@ -551,9 +551,8 @@ export class ChildActivationStart {
 
 /**
  * An event triggered at the end of the child-activation part
- * of the Resolve phase of routing.
+ * of routing, after the route's children are activated.
  * @see {@link ChildActivationStart}
- * @see {@link ResolveStart}
  * @publicApi
  */
 export class ChildActivationEnd {
@@ -573,9 +572,9 @@ export class ChildActivationEnd {
 
 /**
  * An event triggered at the start of the activation part
- * of the Resolve phase of routing.
+ * of the guards phase of routing.
  * @see {@link ActivationEnd}
- * @see {@link ResolveStart}
+ * @see {@link GuardsCheckStart}
  *
  * @publicApi
  */
@@ -596,9 +595,8 @@ export class ActivationStart {
 
 /**
  * An event triggered at the end of the activation part
- * of the Resolve phase of routing.
+ * of routing, after the route is activated.
  * @see {@link ActivationStart}
- * @see {@link ResolveStart}
  *
  * @publicApi
  */
@@ -685,9 +683,9 @@ export function isPublicRouterEvent(e: Event | PrivateRouterEvents): e is Event 
  * phase of routing.
  * * [ResolveEnd](api/router/ResolveEnd): When the router finishes the *resolve*
  * phase of routing successfully.
+ * * [ActivationEnd](api/router/ActivationEnd): When the router finishes activating a route.
  * * [ChildActivationEnd](api/router/ChildActivationEnd): When the router finishes
  * activating a route's children.
- * * [ActivationEnd](api/router/ActivationEnd): When the router finishes activating a route.
  * * [NavigationEnd](api/router/NavigationEnd): When navigation ends successfully.
  * * [NavigationCancel](api/router/NavigationCancel): When navigation is canceled.
  * * [NavigationError](api/router/NavigationError): When navigation fails

@@ -73,7 +73,7 @@ import {last, shallowEqual} from './utils/collection';
  * createUrlTreeFromSnapshot(snapshot, ['../22']);
  *
  * // navigate to /team/44/user/22
- * createUrlTreeFromSnapshot(snapshot, ['../../team/44/user/22']);
+ * createUrlTreeFromSnapshot(snapshot, ['../../../../team/44/user/22']);
  * ```
  */
 export function createUrlTreeFromSnapshot(

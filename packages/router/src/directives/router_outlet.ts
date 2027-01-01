@@ -53,7 +53,7 @@ export function resetMissingErrorBoundariesWarning(): void {
  * An `InjectionToken` provided by the `RouterOutlet` and can be set using the `routerOutletData`
  * input.
  *
- * When unset, this value is `null` by default.
+ * When unset, this value is `undefined` by default.
  *
  * @usageNotes
  *

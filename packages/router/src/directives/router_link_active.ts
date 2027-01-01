@@ -48,8 +48,8 @@ import {RouterLink} from './router_link';
  * <a routerLink="/user/bob" routerLinkActive="active-link">Bob</a>
  * ```
  *
- * Whenever the URL is either '/user' or '/user/bob', the "active-link" class is
- * added to the anchor tag. If the URL changes, the class is removed.
+ * Whenever the URL is '/user/bob' or a descendant such as '/user/bob/details', the
+ * "active-link" class is added to the anchor tag. If the URL changes, the class is removed.
  *
  * You can set more than one class using a space-separated string or an array.
  * For example:

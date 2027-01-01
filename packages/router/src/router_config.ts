@@ -266,8 +266,8 @@ export interface ExtraOptions extends InMemoryScrollingOptions, RouterConfigOpti
   useHash?: boolean;
 
   /**
-   * One of `enabled`, `enabledBlocking`, `enabledNonBlocking` or `disabled`.
-   * When set to `enabled` or `enabledBlocking`, the initial navigation starts before the root
+   * One of `enabledBlocking`, `enabledNonBlocking` or `disabled`.
+   * When set to `enabledBlocking`, the initial navigation starts before the root
    * component is created. The bootstrap is blocked until the initial navigation is complete. This
    * value should be set in case you use [server-side rendering](guide/ssr), but do not enable
    * [hydration](guide/hydration) for your application. When set to `enabledNonBlocking`,
@@ -297,7 +297,8 @@ export interface ExtraOptions extends InMemoryScrollingOptions, RouterConfigOpti
 
   /**
    * A custom error handler for failed navigations.
-   * If the handler returns a value, the navigation Promise is resolved with this value.
+   * If the handler returns a `RedirectCommand`, the router redirects to it. Other return values
+   * are ignored.
    * If the handler throws an exception, the navigation Promise is rejected with the exception.
    *
    * @see RouterConfigOptions
