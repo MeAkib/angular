@@ -471,7 +471,7 @@ export class FormGroup<
    * @param options Configuration options that determine how the control propagates changes and
    * emits events after the value is patched.
    * * `onlySelf`: When true, each change only affects this control and not its parent. Default is
-   * true.
+   * false.
    * * `emitEvent`: When true or not supplied (the default), both the `statusChanges` and
    * `valueChanges` observables emit events with the latest status and value when the control value
    * is updated. When false, no events are emitted. The configuration options are passed to

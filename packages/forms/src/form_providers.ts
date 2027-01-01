@@ -40,7 +40,7 @@ export class FormsModule {
    *
    * @param opts An object of configuration options
    * * `callSetDisabledState` Configures whether to `always` call `setDisabledState`, which is more
-   * correct, or to only call it `whenDisabled`, which is the legacy behavior.
+   * correct, or to only call it `whenDisabledForLegacyCode`, which is the legacy behavior.
    */
   static withConfig(opts: {
     callSetDisabledState?: SetDisabledStateOption;
@@ -79,7 +79,7 @@ export class ReactiveFormsModule {
    * * `warnOnNgModelWithFormControl` Configures when to emit a warning when an `ngModel`
    * binding is used with reactive form directives.
    * * `callSetDisabledState` Configures whether to `always` call `setDisabledState`, which is more
-   * correct, or to only call it `whenDisabled`, which is the legacy behavior.
+   * correct, or to only call it `whenDisabledForLegacyCode`, which is the legacy behavior.
    */
   static withConfig(opts: {
     /** @deprecated as of v6 */ warnOnNgModelWithFormControl?: 'never' | 'once' | 'always';
