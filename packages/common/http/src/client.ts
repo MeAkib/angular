@@ -446,8 +446,8 @@ export class HttpClient {
    *
    * The `observe` value determines the return type, according to what you are interested in
    * observing.
-   *   * An `observe` value of events returns an observable of the raw `HttpEvent` stream, including
-   * progress events by default.
+   *   * An `observe` value of events returns an observable of the raw `HttpEvent` stream. Progress
+   * events are only included when progress reporting is enabled, for example with `reportProgress`.
    *   * An `observe` value of response returns an observable of `HttpResponse<T>`,
    * where the `T` parameter depends on the `responseType` and any optionally provided type
    * parameter.

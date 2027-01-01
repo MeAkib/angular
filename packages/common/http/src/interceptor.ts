@@ -98,7 +98,7 @@ export type HttpHandlerFn = (req: HttpRequest<unknown>) => Observable<HttpEvent<
  * ```ts
  * export const noopInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, next:
  * HttpHandlerFn) => {
- *   return next(modifiedReq);
+ *   return next(req);
  * };
  * ```
  *

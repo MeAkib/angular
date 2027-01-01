@@ -203,8 +203,8 @@ export abstract class HttpResponseBase {
 
   /**
    * Indicates whether the HTTP response was redirected during the request.
-   * This property is only available when using the Fetch API using `withFetch()`
-   * When using the default XHR Request this property will be `undefined`
+   * This property is only available with the fetch backend, which is the default.
+   * With the XHR backend (`withXhr()`), this property is `undefined`.
    */
   readonly redirected?: boolean;
 
@@ -218,8 +218,8 @@ export abstract class HttpResponseBase {
    * - `'opaqueredirect'`: A response resulting from a redirect followed in `no-cors` mode.
    * - `'error'`: A response representing a network error or similar failure.
    *
-   * This property is only available when using the Fetch-based backend (via `withFetch()`).
-   * When using Angular's (XHR) backend, this value will be `undefined`.
+   * This property is only available with the fetch backend, which is the default.
+   * With the XHR backend (`withXhr()`), this value is `undefined`.
    */
   readonly responseType?: ResponseType;
 
