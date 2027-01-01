@@ -1,0 +1,34 @@
+{
+  "name": "repro-signal-forms-static-error",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development"
+  },
+  "private": true,
+  "packageManager": "npm@11.19.0",
+  "dependencies": {
+    "@angular/common": "22.4.0-next.2",
+    "@angular/compiler": "22.4.0-next.2",
+    "@angular/core": "22.4.0-next.2",
+    "@angular/forms": "22.4.0-next.2",
+    "@angular/platform-browser": "22.4.0-next.2",
+    "@angular/router": "22.4.0-next.2",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "22.4.0-next.1",
+    "@angular/cli": "22.4.0-next.1",
+    "@angular/compiler-cli": "22.4.0-next.2",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2"
+  },
+  "overrides": {
+    "hosted-git-info": {
+      "lru-cache": "11.6.0"
+    }
+  }
+}
