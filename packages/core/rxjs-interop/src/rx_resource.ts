@@ -23,7 +23,7 @@ import {encapsulateResourceError} from '../../src/resource/resource';
 import {promiseWithResolvers} from '../../src/util/promise_with_resolvers';
 
 /**
- * Like `ResourceOptions` but uses an RxJS-based `loader`.
+ * Like `ResourceOptions` but uses an RxJS-based `stream`.
  *
  * @publicApi 22.0
  */
@@ -46,7 +46,7 @@ export interface RxResourceOptions<T, R> extends BaseResourceOptions<T, R> {
 }
 
 /**
- * Like `resource` but uses an RxJS based `loader` which maps the request to an `Observable` of the
+ * Like `resource` but uses an RxJS based `stream` which maps the request to an `Observable` of the
  * resource's value.
  *
  * @see [Using rxResource for async data](ecosystem/rxjs-interop#using-rxresource-for-async-data)
@@ -58,7 +58,7 @@ export function rxResource<T, R>(
 ): ResourceRef<T>;
 
 /**
- * Like `resource` but uses an RxJS based `loader` which maps the request to an `Observable` of the
+ * Like `resource` but uses an RxJS based `stream` which maps the request to an `Observable` of the
  * resource's value.
  *
  * @publicApi 22.0

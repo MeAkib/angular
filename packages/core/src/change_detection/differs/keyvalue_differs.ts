@@ -116,7 +116,7 @@ export function defaultKeyValueDiffersFactory(): KeyValueDiffers {
 }
 
 /**
- * A repository of different Map diffing strategies used by NgClass, NgStyle, and others.
+ * A repository of different Map diffing strategies used by NgStyle and others.
  *
  * @publicApi
  */

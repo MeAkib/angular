@@ -333,7 +333,7 @@ export interface Directive {
   jit?: true;
 
   /**
-   * Set `standalone` to `false` if you want to import the directive into an NgModule.
+   * Set `standalone` to `false` if you want to declare the directive in an NgModule.
    */
   standalone?: boolean;
 
@@ -621,7 +621,7 @@ export interface Component extends Directive {
   preserveWhitespaces?: boolean;
 
   /**
-   * Set `standalone` to `false` if you want to import the directive into an NgModule.
+   * Set `standalone` to `false` if you want to declare the component in an NgModule.
    */
   standalone?: boolean;
 
@@ -699,9 +699,9 @@ export interface PipeDecorator {
    *
    * The result of the expression is passed to the pipe's `transform()` method.
    *
-   * A pipe must belong to an NgModule in order for it to be available
-   * to a template. To make it a member of an NgModule,
-   * list it in the `declarations` field of the `NgModule` metadata.
+   * To make a pipe available to a template, add it to the `imports` of the component
+   * that uses it. A pipe that sets `standalone: false` must instead be listed in the
+   * `declarations` field of the `NgModule` metadata.
    *
    * @see [Pipes](/guide/templates/pipes)
    *

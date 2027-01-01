@@ -187,7 +187,7 @@ export function defaultIterableDiffersFactory(): IterableDiffers {
 }
 
 /**
- * A repository of different iterable diffing strategies used by NgFor, NgClass, and others.
+ * A repository of different iterable diffing strategies used by NgFor and others.
  *
  * @publicApi
  */

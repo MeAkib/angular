@@ -211,7 +211,7 @@ export interface NgZoneOptions {
    * ```
    *
    * This case triggers the change detection multiple times.
-   * With ngZoneRunCoalescing options, all change detections in an event loop trigger only once.
+   * With the `runCoalescing` option, all change detections in an event loop trigger only once.
    * In addition, the change detection executes in requestAnimation.
    *
    */
