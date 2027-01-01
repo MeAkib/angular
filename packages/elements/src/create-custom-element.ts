@@ -116,9 +116,8 @@ export interface NgElementConfig {
  * custom element API and add hooks to input changes.
  *
  * The configuration's injector is the initial injector set on the class,
- * and used by default for each created instance.This behavior can be overridden with the
- * static property to affect all newly created instances, or as a constructor argument for
- * one-off creations.
+ * and used by default for each created instance. This behavior can be overridden with a
+ * constructor argument for one-off creations.
  *
  * @see [Angular Elements Overview](guide/elements "Turning Angular components into custom elements")
  *

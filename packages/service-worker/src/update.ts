@@ -79,8 +79,8 @@ export class SwUpdate {
    *
    * @returns a promise that
    * - resolves to `true` if a new version was found and is ready to be activated.
-   * - resolves to `false` if no new version was found
-   * - rejects if any error occurs
+   * - resolves to `false` if no new version was found or the check failed
+   * - rejects if service workers are disabled or not supported by the browser
    */
   checkForUpdate(): Promise<boolean> {
     if (!this.sw.isEnabled) {

@@ -56,7 +56,7 @@ const options = yargs(args)
     array: true,
     describe:
       'A list of target locales for the translation files, which will override any target locale parsed from the translation file.\n' +
-      'E.g. "-t en fr de".',
+      'E.g. "--target-locales en fr de".',
     type: 'string',
   })
 
